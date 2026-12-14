@@ -487,7 +487,6 @@
     };
     if (!vista) setTimeout(() => { ventanaH.hidden = false; }, 4500);
     ventanaH.querySelector(".hablemos__x").addEventListener("click", cerrar);
-    ventanaH.querySelector(".hablemos__no").addEventListener("click", cerrar);
     ventanaH.querySelectorAll('a[href^="mailto"]').forEach((a) => a.addEventListener("click", marcar));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !ventanaH.hidden) cerrar(); });
     // se puede mover tomándola de la barra

@@ -803,3 +803,13 @@ const PUNTOS = [[0,0],[50,0],[100,0],[100,50],[100,100],[50,100],[0,100],[0,50]]
 * **Aceptado:** una ventanita chica en BlinkMacSystemFont, sin desenfocar la página, con "¿hablemos?", sí y no.
 * **Aceptado:** la espada 3D del cursor (espada.png) que cae y se clava en el borde, y la ventana se sacude un poco con el golpe.
 * **Rechazado:** el fondo desenfocado, el neón plateado, los destellos, el "¿hablemos?" con aberración de color y el sticker "say something." (no lo pedí).
+
+## Consulta IA: mi rol, corregido
+
+**Prompt usado:**
+> en ewu ginger mejor poner creación de los elementos gráficos, parte del logotipo y también de mockups. en between ends también mandé de cómo poner la playlist
+
+* **Aceptado:** ewu ginger: "creación de los elementos gráficos, parte del logotipo y también de mockups." Between ends suma "También cómo poner la playlist."
+* **Aceptado:** en ¿hablemos? solo queda el botón "sí" (se cierra con ✕ o Esc).
+* **Aceptado:** mi ⭒ al lado de "¿hablemos?", titilando suave.
+* **Aceptado:** el correo se abre con el asunto "hola ⭒" (mi estrella) en vez de "hola 🙂".
