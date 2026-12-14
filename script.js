@@ -334,6 +334,95 @@
     }
   }
 
+  /* ---------- 4d. CRISIS EXISTENCIAL: capas que se despegan + ¿lo ves? para arrancar ---------- */
+  const pilaCx = document.querySelector(".cx-pila");
+  if (pilaCx) {
+    const capas = [...pilaCx.querySelectorAll(".cx-capa")];
+    const items = [...document.querySelectorAll(".cx-lista li")];
+    const pegar = document.querySelector(".cx-pegar");
+    const pista = document.querySelector(".cx-pista__txt");
+    let arriba = 0;                                   // índice de la capa que se ve
+    const pintar = () => {
+      capas.forEach((c, i) => {
+        c.classList.toggle("is-despegada", i < arriba);
+        c.classList.toggle("is-arriba", i === arriba);
+      });
+      items.forEach((li, i) => li.classList.toggle("is-activa", i === arriba));
+      const ultima = arriba === capas.length - 1;
+      pegar.hidden = arriba === 0;
+      pista.textContent = ultima ? "llegaste al fondo" : "toca la capa para despegarla";
+    };
+    const despegar = () => {
+      if (arriba < capas.length - 1) { arriba++; pintar(); }
+      else { arriba = 0; pintar(); }                 // al fondo: se vuelve a pegar todo
+    };
+    pilaCx.addEventListener("click", despegar);
+    pilaCx.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); despegar(); } });
+    items.forEach((li, i) => li.addEventListener("click", () => { arriba = i; pintar(); }));
+    pegar.addEventListener("click", () => { arriba = 0; pintar(); });
+    pintar();
+  }
+
+  const tirasCx = document.querySelector(".cx-tiras");
+  if (tirasCx) {
+    const seccion = document.querySelector(".crisis");
+    const cuenta = document.querySelector(".cx-loves__cuenta");
+    const TOTAL = 10;
+    for (let i = 0; i < TOTAL; i++) {
+      const t = document.createElement("span");
+      t.className = "cx-tira";
+      t.textContent = "¿lo ves?";
+      tirasCx.appendChild(t);
+    }
+    const contar = () => {
+      const quedan = tirasCx.querySelectorAll(".cx-tira:not(.is-arrancada)").length;
+      cuenta.textContent = quedan === TOTAL ? "" : quedan ? `quedan ${quedan}` : "ya no quedan";
+    };
+    // arrastrar: una tira se arranca y queda suelta en la página (como una estampilla)
+    const arrastrar = (el, e, dx, dy) => {
+      el.classList.add("is-agarrada");
+      el.setPointerCapture(e.pointerId);
+      const base = seccion.getBoundingClientRect();
+      const mover = (ev) => {
+        el.style.left = ev.clientX - base.left - dx + "px";
+        el.style.top = ev.clientY - base.top - dy + "px";
+      };
+      const soltar = () => {
+        el.classList.remove("is-agarrada");
+        el.style.setProperty("--rot", (Math.random() * 16 - 8).toFixed(1) + "deg");
+        el.removeEventListener("pointermove", mover);
+        el.removeEventListener("pointerup", soltar);
+        el.removeEventListener("pointercancel", soltar);
+      };
+      el.addEventListener("pointermove", mover);
+      el.addEventListener("pointerup", soltar);
+      el.addEventListener("pointercancel", soltar);
+      mover(e);
+    };
+    tirasCx.addEventListener("pointerdown", (e) => {
+      const tira = e.target.closest(".cx-tira");
+      if (!tira || tira.classList.contains("is-arrancada")) return;
+      e.preventDefault();
+      const r = tira.getBoundingClientRect();
+      const est = document.createElement("span");
+      est.className = "cx-estampa";
+      est.textContent = "¿lo ves?";
+      seccion.appendChild(est);
+      tira.classList.add("is-arrancada");
+      contar();
+      arrastrar(est, e, Math.min(e.clientX - r.left, est.offsetWidth / 2), e.clientY - r.top);
+      if (!reduceMotion) sparkle(e.clientX, e.clientY, 4);
+    });
+    seccion.addEventListener("pointerdown", (e) => {
+      const est = e.target.closest(".cx-estampa");
+      if (!est) return;
+      e.preventDefault();
+      const r = est.getBoundingClientRect();
+      seccion.appendChild(est);                       // la que tomas queda encima
+      arrastrar(est, e, e.clientX - r.left, e.clientY - r.top);
+    });
+  }
+
   /* ---------- 5. PORTADAS QUE REBOTAN (between ends) ---------- */
   // Misma idea que en tu sitio: cada portada rebota en los bordes como el logo del DVD.
   const coverBox = document.querySelector(".be__covers");
