@@ -769,3 +769,22 @@ const PUNTOS = [[0,0],[50,0],[100,0],[100,50],[100,100],[50,100],[0,100],[0,50]]
 * **Aceptado:** una ventana tipo programa ("sof.me.exe") que aparece en el home a los 4,5 segundos, una vez por visita, con mi espada en braille, "¿hablemos?" en mieszkanie9 y solo mi correo.
 * **Aceptado:** "sí" abre el correo; "no" o ✕ la cierran con un tajo de la espada y destellos ⭒; se puede mover tomándola de la barra.
 * **Rechazado:** CV descargable, número de teléfono (por confidencialidad) y lo plateado.
+
+## Consulta IA: ¿hablemos? con neón plateado, sin mostrar mi correo
+
+**Prompt usado:**
+> no me gustó cómo quedo el pop up, creo que me gustaría ponerle un neon plateado muy como silver vibes y newyork, que sea medio shitposting [...] que se vea medio difuso el fondo / que no se vea visible mi correo!! solo que redirija con un hola 🙂 para mi correo udp
+
+**Código después:**
+```css
+/* el home queda desenfocado detrás y la ventana tiene neón plateado que respira */
+.hablemos { position: fixed; inset: 0; backdrop-filter: blur(7px) saturate(1.15); }
+.hablemos__ventana { box-shadow: 0 0 0 1px #a7aeb8, 0 0 6px 2px #fff, 0 0 20px 6px rgba(210,218,230,.9), 0 0 55px 14px rgba(170,182,200,.55); }
+```
+```html
+<a class="hablemos__btn" href="mailto:...?subject=hola%20%F0%9F%99%82">sí</a>
+```
+
+* **Aceptado:** fondo desenfocado, ventana con neón plateado, barra y botones cromados, "¿hablemos?" borroso con aberración de color, destellos ✦ y un sticker negro "say something." sacado de mi metrocard.
+* **Aceptado:** mi correo ya no se ve en ninguna parte; "sí", "contacto" y "hablemos :)" abren el correo con el asunto "hola 🙂".
+* **Aceptado:** el boleto escolar editado por mí, recortado como objeto; "02 metrocard" sin texto y "07 mi tatuaje y hago journal".

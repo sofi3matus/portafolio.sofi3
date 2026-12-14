@@ -7,7 +7,7 @@
   <meta name="description" content="sof.me es un concepto visual lleno de procesos, siendo esta una bitácora personal de proyectos de Sofíe Matus.">
   <link rel="preload" href="fonts/BlinkMacSystemFont.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="icon" href="assets/espada-cursor.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=1215b">
+  <link rel="stylesheet" href="styles.css?v=1215c">
 </head>
 <body>
   <div class="sword" aria-hidden="true"><img src="assets/espada.png" alt=""></div>
@@ -17,7 +17,7 @@
       <header class="topbar">
         <nav class="topbar__nav" aria-label="Principal">
           <a href="sobre-mi.html">SOBRE MÍ</a>
-          <a href="mailto:sofia.matus1@mail.udp.cl">CONTACTO</a>
+          <a href="mailto:sofia.matus1@mail.udp.cl?subject=hola%20%F0%9F%99%82">CONTACTO</a>
         </nav>
         <a class="logo" href="index.html" aria-label="sof.me, inicio">sof.me</a>
       </header>
@@ -55,11 +55,12 @@
 
       <p class="signature"><span class="signature__logo">sof.me</span><span class="star">⭒</span><span>concepto visual</span></p>
 
-      <!-- ¿hablemos?: ventana tipo programa, con la espada del cursor en braille de ícono -->
-      <div class="hablemos" role="dialog" aria-modal="false" aria-labelledby="hablemos-t" hidden>
-        <div class="hablemos__barra"><span>sof.me.exe</span><button type="button" class="hablemos__x" aria-label="Cerrar">✕</button></div>
-        <div class="hablemos__cuerpo">
-          <pre class="hablemos__espada" aria-hidden="true">⠀⠀⠀⢠⡄⠀⠀⠀
+      <!-- ¿hablemos?: ventana con neón plateado sobre el home desenfocado -->
+      <div class="hablemos" hidden>
+        <div class="hablemos__ventana" role="dialog" aria-modal="false" aria-labelledby="hablemos-t">
+          <div class="hablemos__barra"><span>sof.me.exe</span><button type="button" class="hablemos__x" aria-label="Cerrar">✕</button></div>
+          <div class="hablemos__cuerpo">
+            <pre class="hablemos__espada" aria-hidden="true">⠀⠀⠀⢠⡄⠀⠀⠀
 ⠀⠀⠀⢸⡇⠀⠀⠀
 ⠀⣠⣄⣸⣇⣠⣄⠀
 ⠀⠀⠈⢹⡏⠁⠀⠀
@@ -70,24 +71,29 @@
 ⠀⠀⠀⢸⡇⠀⠀⠀
 ⠀⠀⠀⢸⡇⠀⠀⠀
 ⠀⠀⠀⠈⠁⠀⠀⠀</pre>
-          <div class="hablemos__texto">
-            <p class="hablemos__t" id="hablemos-t">¿hablemos?</p>
-            <a class="hablemos__mail" href="mailto:sofia.matus1@mail.udp.cl">sofia.matus1@mail.udp.cl</a>
+            <div class="hablemos__texto">
+              <p class="hablemos__t" id="hablemos-t">¿hablemos?</p>
+            </div>
           </div>
-        </div>
-        <div class="hablemos__botones">
-          <a class="hablemos__btn" href="mailto:sofia.matus1@mail.udp.cl">sí</a>
-          <button type="button" class="hablemos__btn hablemos__no">no</button>
+          <div class="hablemos__botones">
+            <a class="hablemos__btn" href="mailto:sofia.matus1@mail.udp.cl?subject=hola%20%F0%9F%99%82">sí</a>
+            <button type="button" class="hablemos__btn hablemos__no">no</button>
+          </div>
+          <span class="hablemos__sticker" aria-hidden="true">say something.</span>
+          <span class="hablemos__brillo hablemos__brillo--1" aria-hidden="true">✦</span>
+          <span class="hablemos__brillo hablemos__brillo--2" aria-hidden="true">✦</span>
+          <span class="hablemos__brillo hablemos__brillo--3" aria-hidden="true">✦</span>
+          <span class="hablemos__brillo hablemos__brillo--4" aria-hidden="true">✦</span>
         </div>
       </div>
 
       <!-- "hablemos :)" sólo en la portada: abre un correo -->
-      <a class="marquee marquee--link" href="mailto:sofia.matus1@mail.udp.cl" aria-label="hablemos: escríbeme un correo">
+      <a class="marquee marquee--link" href="mailto:sofia.matus1@mail.udp.cl?subject=hola%20%F0%9F%99%82" aria-label="hablemos: escríbeme un correo">
         <div class="marquee__track" data-text="hablemos :)" aria-hidden="true"></div>
       </a>
     </section>
   </main>
 
-  <script src="script.js?v=1215b"></script>
+  <script src="script.js?v=1215c"></script>
 </body>
 </html>
