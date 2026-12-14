@@ -280,7 +280,7 @@ figure.is-missing::after {
    y deja la franja en el flujo para que pueda quedar "sticky" */
 .hero::before,
 .about::before { content: ""; display: block; height: calc(1127 * var(--u)); }
-.about::before { height: calc(1508 * var(--u)); }
+.about::before { height: calc(910 * var(--u)); }   /* arriba solo queda el texto, la galería y el collage */
 
 .hero__list {
   position: absolute;
@@ -367,9 +367,9 @@ figure.is-missing::after {
 .about__img { position: absolute; }
 .about__img--card    { left: calc(200 * var(--u));  top: calc(98 * var(--u));  width: calc(281 * var(--u)); rotate: -2deg; }
 .about__img--keys    { left: calc(1182 * var(--u)); top: calc(129 * var(--u)); width: calc(204 * var(--u)); }
-.about__img--street  { left: calc(125 * var(--u));  top: calc(712 * var(--u)); width: calc(342 * var(--u)); height: calc(455 * var(--u)); }
+.about__img--street  { left: calc(125 * var(--u));  top: calc(300 * var(--u)); width: calc(342 * var(--u)); height: calc(455 * var(--u)); }
 .about__img--street img { height: 100%; object-fit: cover; }
-.about__img--collage { left: calc(1258 * var(--u)); top: calc(750 * var(--u)); width: calc(380 * var(--u)); }
+.about__img--collage { left: calc(1258 * var(--u)); top: calc(320 * var(--u)); width: calc(380 * var(--u)); }
 .about__img--street,
 .about__img--collage { transition: transform .45s cubic-bezier(.3, 1.8, .5, 1); }
 .about__img--street:hover  { transform: rotate(-2deg) scale(1.03); }
@@ -379,14 +379,14 @@ figure.is-missing::after {
   position: absolute;
   left: 50%;
   translate: -50% 0;
-  top: calc(693 * var(--u));
+  top: calc(370 * var(--u));
   width: calc(418 * var(--u));
   text-align: center;
   font-size: max(12px, calc(18 * var(--u)));
 }
 .about__text p + p { margin-top: .9em; }
 
-.about .signature { position: absolute; left: 0; right: 0; top: calc(1400 * var(--u)); }
+.about .signature { position: static; margin: calc(140 * var(--u)) 0 calc(60 * var(--u)); }
 
 /* =========================================================
    PROYECTOS (cabecera común)
@@ -425,6 +425,26 @@ figure.is-missing::after {
   text-transform: uppercase; letter-spacing: .28em;
   text-align: left;
 }
+/* mi rol: qué hice yo en cada proyecto, alineado con la descripción */
+.project__rol {
+  margin: calc(26 * var(--u)) auto 0;
+  font-size: max(13px, calc(20 * var(--u)));
+  line-height: 1.4;
+  letter-spacing: -0.06em;
+  text-align: left;
+  text-wrap: pretty;
+}
+.project__rol-label {
+  margin-right: 1.2em;
+  font-size: .7em;
+  text-transform: uppercase;
+  letter-spacing: .28em;
+  color: var(--grey-text);
+}
+.ewu .project__rol { width: calc(770 * var(--u)); }
+.be .project__rol  { width: calc(480 * var(--u)); margin-left: calc(624 * var(--u)); }
+.fam .project__rol { width: calc(505 * var(--u)); }
+.crisis .project__rol { width: calc(640 * var(--u)); }
 .ewu .project__ficha { width: calc(770 * var(--u)); }
 .be .project__ficha  { width: calc(480 * var(--u)); margin-left: calc(624 * var(--u)); }
 .fam .project__ficha { width: calc(505 * var(--u)); }
@@ -843,8 +863,10 @@ figure.is-missing::after {
   .fam .project__desc { width: min(560px, 80vw); }
   .be .project__desc { margin-left: auto; }
   .ewu .project__ficha, .be .project__ficha, .fam .project__ficha, .crisis .project__ficha, .crisis .project__desc { width: min(560px, 80vw); margin-left: auto; }
+  .ewu .project__rol, .be .project__rol, .fam .project__rol { width: min(560px, 80vw); margin-left: auto; }
   .about__text { width: calc(500 * var(--u)); }
   .about__img--card { left: calc(270 * var(--u)); }   /* deja espacio al volver */
+  .about__img--street { top: calc(360 * var(--u)); }
 }
 
 /* tablets chicas (641–900px): más aire arriba para el volver,
@@ -861,6 +883,7 @@ figure.is-missing::after {
   .listen { left: auto; right: calc(70 * var(--u)); top: calc(760 * var(--u)); transform: rotate(-8deg); transform-origin: right center; }
   @keyframes wiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(-5deg) scale(1.04); } }
   .about__img--card { left: calc(310 * var(--u)); }
+  .about__img--street { top: calc(430 * var(--u)); }
 }
 
 /* ===== PROPUESTA PILA 3D (playlist) — borrar este bloque si no se queda ===== */
@@ -876,13 +899,14 @@ figure.is-missing::after {
   height: calc(170 * var(--u));
   perspective: 900px;
   perspective-origin: 0% 40%;
+  z-index: 1;
+  isolation: isolate;               /* la pila no se pasa por encima de la ventana ¿hablemos? */
 }
 .pila__carta {
   position: absolute;
   left: 0; bottom: 0;
   width: var(--carta);
   aspect-ratio: 1;
-  transform-style: preserve-3d;
   transform:
     translate3d(calc(var(--p) * var(--paso-x)), calc(var(--p) * var(--paso-y)), calc(var(--p) * var(--paso-z)))
     rotateY(-32deg);
@@ -1058,6 +1082,116 @@ figure.is-missing::after {
 .cx-proceso__notas .project__tipo { font-size: .8em; text-transform: uppercase; letter-spacing: .28em; }
 
 /* =========================================================
+   COSAS QUE ME INSPIRAN — objetos con caja de selección (sobre mí)
+   ========================================================= */
+.insp { --sel: #3d7eea; width: calc(1300 * var(--u)); margin: calc(60 * var(--u)) auto 0; }
+.insp__titulo { margin: 0; text-align: center; font-family: var(--punk); font-weight: 400; font-size: max(22px, calc(34 * var(--u))); letter-spacing: 0; }
+.insp__hint { margin: calc(14 * var(--u)) 0 0; text-align: center; font-size: max(10px, calc(14 * var(--u))); text-transform: uppercase; letter-spacing: .28em; color: var(--grey-text); }
+.insp__mesa { position: relative; height: calc(800 * var(--u)); margin-top: calc(50 * var(--u)); }
+
+.insp-obj {
+  position: absolute;
+  margin: 0;
+  padding: calc(14 * var(--u));
+  outline: 1px solid var(--sel);          /* la caja de selección */
+  outline-offset: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  rotate: var(--rot, 0deg);
+  transition: scale .3s cubic-bezier(.3, 1.6, .5, 1), rotate .3s;
+}
+.insp-obj img { display: block; width: 100%; height: auto; pointer-events: none; }
+.insp-obj.is-agarrado { cursor: grabbing; scale: 1.04; rotate: 0deg; z-index: 20; }
+.insp-obj.is-activo { z-index: 15; }
+/* los 8 cuadraditos de Illustrator */
+.insp-obj__h { position: absolute; width: 7px; height: 7px; background: #fff; border: 1px solid var(--sel); translate: -50% -50%; pointer-events: none; }
+.insp-obj__n { position: absolute; left: 6px; bottom: 4px; font-size: max(10px, calc(13 * var(--u))); color: var(--ink); letter-spacing: 0; pointer-events: none; }
+.insp-obj.is-activo .insp-obj__h { background: var(--sel); }
+
+.insp-obj--1 { left: calc(30 * var(--u));   top: calc(30 * var(--u));  width: calc(250 * var(--u)); --rot: -3deg; }
+.insp-obj--2 { left: calc(350 * var(--u));  top: 0;                    width: calc(340 * var(--u)); --rot: 4deg; }
+.insp-obj--3 { left: calc(780 * var(--u));  top: calc(40 * var(--u));  width: calc(250 * var(--u)); }
+.insp-obj--4 { left: calc(1030 * var(--u)); top: calc(300 * var(--u)); width: calc(260 * var(--u)); --rot: -2deg; }
+.insp-obj--5 { left: calc(70 * var(--u));   top: calc(360 * var(--u)); width: calc(210 * var(--u)); }
+.insp-obj--6 { left: calc(350 * var(--u));  top: calc(400 * var(--u)); width: calc(290 * var(--u)); --rot: 2deg; }
+.insp-obj--7 { left: calc(700 * var(--u));  top: calc(430 * var(--u)); width: calc(290 * var(--u)); --rot: -1deg; }
+
+.insp__lista {
+  list-style: none;
+  columns: 2;
+  column-gap: calc(80 * var(--u));
+  width: calc(1000 * var(--u));
+  margin: calc(60 * var(--u)) auto 0;
+  padding: 0;
+  font-size: max(13px, calc(20 * var(--u)));
+  letter-spacing: -0.05em;
+  line-height: 1.4;
+}
+.insp__lista li { break-inside: avoid; padding: calc(10 * var(--u)) 0; border-bottom: 1px solid var(--grey); color: var(--grey-text); cursor: default; transition: color .25s, border-color .25s; }
+.insp__lista li span { display: inline-block; width: 2.4em; font-size: .75em; letter-spacing: .15em; }
+.insp__lista li b { font-weight: 400; color: var(--ink); }
+.insp__lista li.is-activo { color: var(--ink); border-bottom-color: var(--sel); }
+
+/* =========================================================
+   ¿HABLEMOS? — ventana tipo programa (solo en el home)
+   ========================================================= */
+.hablemos {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  bottom: max(90px, 15vh);
+  z-index: 70;
+  width: max(300px, calc(400 * var(--u)));
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);          /* sombra dura, de ventana vieja */
+  font-size: max(12px, calc(16 * var(--u)));
+  transform-origin: 50% 100%;
+  animation: hablemos-entra .55s cubic-bezier(.3, 1.6, .5, 1) backwards;
+}
+.hablemos[hidden] { display: none; }
+@keyframes hablemos-entra { from { opacity: 0; transform: translateY(18px) scale(.9); } to { opacity: 1; transform: none; } }
+.hablemos__barra {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 6px 6px 12px;
+  border-bottom: 1px solid var(--ink);
+  font-size: .72em; text-transform: uppercase; letter-spacing: .28em;
+  cursor: grab; user-select: none; touch-action: none;
+}
+.hablemos__x { width: 22px; height: 20px; padding: 0; font: inherit; font-size: 12px; letter-spacing: 0; line-height: 18px; background: var(--bg); color: var(--ink); border: 1px solid var(--ink); cursor: pointer; }
+.hablemos__x:hover { background: var(--ink); color: var(--bg); }
+.hablemos__cuerpo { display: flex; align-items: center; gap: 1.2em; padding: 18px 20px 6px; }
+.hablemos__espada {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: max(10px, calc(14 * var(--u)));
+  line-height: 1.05;
+  letter-spacing: 0;
+  animation: hablemos-espada .7s .15s cubic-bezier(.4, 1.8, .5, 1) backwards;
+}
+@keyframes hablemos-espada { from { transform: translateY(-30px) rotate(-18deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.hablemos__t { margin: 0; font-family: var(--mies); font-size: max(22px, calc(34 * var(--u))); line-height: 1; }
+.hablemos__mail { display: inline-block; margin-top: .6em; letter-spacing: -0.04em; border-bottom: 1px solid currentColor; word-break: break-all; }
+.hablemos__botones { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 14px 14px; }
+.hablemos__btn {
+  min-width: 70px; padding: 5px 12px;
+  font: inherit; font-size: .9em; text-align: center; color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  transition: translate .1s, box-shadow .1s;
+}
+.hablemos__btn:hover { background: var(--ink); color: var(--bg); }
+.hablemos__btn:active { translate: 2px 2px; box-shadow: 0 0 0 var(--ink); }
+/* al cerrar: la espada da un tajo y la ventana se deshace */
+.hablemos.is-cerrando { animation: hablemos-sale .5s .18s ease-in forwards; }
+.hablemos.is-cerrando .hablemos__espada { animation: hablemos-tajo .3s ease-in forwards; }
+@keyframes hablemos-tajo { to { transform: rotate(-75deg) translateX(-10px); } }
+@keyframes hablemos-sale { to { opacity: 0; filter: blur(6px); transform: translateY(10px) scale(.96); } }
+
+/* =========================================================
    CELULAR  (≤ 640px) — todo pasa a una columna
    ========================================================= */
 @media (max-width: 640px) {
@@ -1136,6 +1270,12 @@ figure.is-missing::after {
   .about .topbar       { order: -2; }
   .about__text         { order: -1; width: calc(300 * var(--m)); margin: calc(150 * var(--m)) auto calc(40 * var(--m)); font-size: max(14px, calc(15 * var(--m))); }
   .about__img--collage { width: 72%; align-self: flex-end; margin: 32px 16px 0 0; }
+  .hablemos { bottom: 84px; width: min(340px, 88vw); }
+  .insp { width: auto; margin: 64px 16px 0; }
+  .insp__hint { display: none; }
+  .insp__mesa { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; align-items: center; margin-top: 28px; }
+  .insp-obj { position: relative; left: auto !important; top: auto !important; width: auto !important; padding: 10px; cursor: default; }
+  .insp__lista { columns: 1; width: auto; margin-top: 32px; font-size: 15px; }
 
   /* --- proyectos --- */
   .project { padding-top: 70px; }
@@ -1147,6 +1287,7 @@ figure.is-missing::after {
   .fam__manifiesto { width: auto; margin: 56px 16px 0; }
   .fam__texto { font-size: 15px; }
   .ewu .project__ficha, .be .project__ficha, .fam .project__ficha, .crisis .project__ficha { width: auto; margin: 20px calc(37 * var(--m)) 0 calc(48 * var(--m)); gap: .5em 1.6em; letter-spacing: .22em; }
+  .ewu .project__rol, .be .project__rol, .fam .project__rol, .crisis .project__rol { width: auto; margin: 20px calc(37 * var(--m)) 0 calc(48 * var(--m)); font-size: max(14px, calc(15 * var(--m))); }
   /* --- crisis existencial --- */
   .crisis .project__desc, .crisis .project__ficha { width: auto; }
   .cx-capas { grid-template-columns: 1fr; gap: 28px; width: auto; margin: 48px 20px 0; }
@@ -1212,6 +1353,7 @@ figure.is-missing::after {
 
 /* menos movimiento */
 @media (prefers-reduced-motion: reduce) {
+  .hablemos, .hablemos__espada { animation: none !important; }
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;

@@ -423,6 +423,99 @@
     });
   }
 
+  /* ---------- 4e. COSAS QUE ME INSPIRAN: cajas de selección, lista y arrastrar ---------- */
+  const mesa = document.querySelector(".insp__mesa");
+  if (mesa) {
+    const objs = [...mesa.querySelectorAll(".insp-obj")];
+    const items = [...document.querySelectorAll(".insp__lista li")];
+    // los 8 cuadraditos de cada caja (esquinas y mitades)
+    const PUNTOS = [[0,0],[50,0],[100,0],[100,50],[100,100],[50,100],[0,100],[0,50]];
+    objs.forEach((o) => PUNTOS.forEach(([x, y]) => {
+      const h = document.createElement("span");
+      h.className = "insp-obj__h";
+      h.style.left = x + "%"; h.style.top = y + "%";
+      o.appendChild(h);
+    }));
+    const activar = (n) => {
+      objs.forEach((o) => o.classList.toggle("is-activo", o.dataset.n === n));
+      items.forEach((li) => li.classList.toggle("is-activo", li.dataset.n === n));
+    };
+    [...objs, ...items].forEach((el) => {
+      el.addEventListener("pointerenter", () => activar(el.dataset.n));
+      el.addEventListener("pointerleave", () => activar(null));
+    });
+    // arrastrar (solo en pantallas grandes: en celular quedan en grilla)
+    const sePuede = () => window.matchMedia("(min-width: 641px)").matches;
+    let z = 10;
+    objs.forEach((o) => o.addEventListener("pointerdown", (e) => {
+      if (!sePuede()) return;
+      e.preventDefault();
+      const m = mesa.getBoundingClientRect(), r = o.getBoundingClientRect();
+      const dx = e.clientX - r.left, dy = e.clientY - r.top;
+      o.style.zIndex = ++z;
+      o.classList.add("is-agarrado");
+      o.setPointerCapture(e.pointerId);
+      const mover = (ev) => {
+        const x = Math.max(-20, Math.min(m.width - r.width + 20, ev.clientX - m.left - dx));
+        const y = Math.max(-20, Math.min(m.height - r.height + 20, ev.clientY - m.top - dy));
+        o.style.left = x + "px"; o.style.top = y + "px";
+      };
+      const soltar = () => {
+        o.classList.remove("is-agarrado");
+        o.removeEventListener("pointermove", mover);
+        o.removeEventListener("pointerup", soltar);
+        o.removeEventListener("pointercancel", soltar);
+      };
+      o.addEventListener("pointermove", mover);
+      o.addEventListener("pointerup", soltar);
+      o.addEventListener("pointercancel", soltar);
+    }));
+  }
+
+  /* ---------- 4f. ¿HABLEMOS?: ventana que aparece una vez por visita en el home ---------- */
+  const ventana = document.querySelector(".hablemos");
+  if (ventana) {
+    const KEY_H = "sofme-hablemos";
+    let vista = false;
+    try { vista = sessionStorage.getItem(KEY_H) === "1"; } catch (e) {}
+    const cerrar = (conTajo) => {
+      try { sessionStorage.setItem(KEY_H, "1"); } catch (e) {}
+      if (reduceMotion) { ventana.hidden = true; return; }
+      const r = ventana.querySelector(".hablemos__espada").getBoundingClientRect();
+      if (conTajo) sparkle(r.left + r.width / 2, r.top + r.height / 2, 8);
+      ventana.classList.add("is-cerrando");
+      setTimeout(() => { ventana.hidden = true; ventana.classList.remove("is-cerrando"); }, 750);
+    };
+    if (!vista) setTimeout(() => {
+      ventana.hidden = false;
+      if (!reduceMotion) {
+        const r = ventana.querySelector(".hablemos__espada").getBoundingClientRect();
+        setTimeout(() => sparkle(r.left + r.width / 2, r.bottom - 6, 5), 600);   // la espada se clava
+      }
+    }, 4500);
+    ventana.querySelector(".hablemos__x").addEventListener("click", () => cerrar(false));
+    ventana.querySelector(".hablemos__no").addEventListener("click", () => cerrar(true));
+    ventana.querySelectorAll('a[href^="mailto"]').forEach((a) => a.addEventListener("click", () => {
+      try { sessionStorage.setItem(KEY_H, "1"); } catch (e) {}
+    }));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !ventana.hidden) cerrar(false); });
+    // se puede mover tomándola de la barra, como una ventana de verdad
+    const barra = ventana.querySelector(".hablemos__barra");
+    barra.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      const r = ventana.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      barra.setPointerCapture(e.pointerId);
+      const mover = (ev) => {
+        ventana.style.left = Math.max(0, Math.min(innerWidth - r.width, ev.clientX - dx)) + "px";
+        ventana.style.top = Math.max(0, Math.min(innerHeight - r.height, ev.clientY - dy)) + "px";
+        ventana.style.right = "auto"; ventana.style.bottom = "auto"; ventana.style.translate = "none";
+      };
+      const soltar = () => { barra.removeEventListener("pointermove", mover); barra.removeEventListener("pointerup", soltar); };
+      barra.addEventListener("pointermove", mover);
+      barra.addEventListener("pointerup", soltar);
+    });
+  }
+
   /* ---------- 5. PORTADAS QUE REBOTAN (between ends) ---------- */
   // Misma idea que en tu sitio: cada portada rebota en los bordes como el logo del DVD.
   const coverBox = document.querySelector(".be__covers");

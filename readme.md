@@ -720,3 +720,52 @@ tirasCx.addEventListener("pointerdown", (e) => { /* crea la estampa y la arrastr
 * **Aceptado:** las fotos de las capas llevan número de versión (`capa-3.jpg?v=1214b`), porque al cambiarles el nombre el navegador seguía mostrando las antiguas.
 * **Rechazado:** "quitando el prepicado ¿lo ves?" bajo el video.
 * **Aceptado:** sumar mi frase del PDF bajo los conceptos: "Una crisis existencial que viene desde qué somos, el cuestionamiento de la vida y la incertidumbre que existe detrás, sin tener noción de lo que sigue o la disociación del presente."
+
+## Consulta IA: mi rol en cada proyecto
+
+**Prompt usado:**
+> mi rol en ewu ginger fue la creación de los elementos gráficos y corrección del logotipo, de su tipografía. en familiario mi rol fue la idea psicológica detras y las referencias al estilo memphis de punto de partida [...] en between ends fueron las decisiones estéticas como punto de partida (tipografías, diagramación, que fuera un festival también)
+
+**Código después:**
+```html
+<p class="project__rol"><span class="project__rol-label">mi rol</span>creación de los elementos gráficos y corrección del logotipo y su tipografía.</p>
+```
+
+* **Aceptado:** una línea "mi rol" bajo la descripción de cada proyecto, con la etiqueta en gris y mis palabras en negro, alineada con el texto. En crisis existencial dice "proyecto propio".
+
+## Consulta IA: cosas que me inspiran
+
+**Prompt usado:**
+> creo que el título de esta sección podrian ser cosas que me inspiran btw. flat white, mi orden de siempre / peces del moma / tiffany que encontré en conce / boleto escolar de las micros de conce / hago journal.
+
+**Código después:**
+```html
+<figure class="insp-obj insp-obj--6" data-n="6"><img src="img/inspira/boleto-escolar.jpg" alt="Boleto escolar amarillo sobre un chauchero bordado"><span class="insp-obj__n">06.</span></figure>
+```
+```js
+// los 8 cuadraditos de Illustrator alrededor de cada objeto, y cada objeto se puede arrastrar por la mesa
+const PUNTOS = [[0,0],[50,0],[100,0],[100,50],[100,100],[50,100],[0,100],[0,50]];
+```
+
+* **Aceptado:** en sobre mí, una sección "cosas que me inspiran" con mis objetos (portaencendedor, metrocard, flat white, peces del moma, tiffany, boleto escolar, journal), cada uno con su caja de selección y número, que se pueden arrastrar.
+* **Aceptado:** la lista numerada con mis palabras; al pasar por un objeto se marca su línea y al revés.
+* **Rechazado:** el mapa del vuelo, el dibujo de mi amiga, la bio en boleta, las frases chilenas y lo plateado.
+
+## Consulta IA: ventana ¿hablemos? con la espada
+
+**Prompt usado:**
+> igual me gusta este tipo de estética [...] quizá como esto de windows y que sea muy así pero integrado a mi portafolio y verme muy vendible / Sí, ármalo
+
+**Código después:**
+```html
+<div class="hablemos" role="dialog" aria-labelledby="hablemos-t" hidden>
+  <div class="hablemos__barra"><span>sof.me.exe</span><button class="hablemos__x">✕</button></div>
+  <pre class="hablemos__espada">⠀⠀⠀⢠⡄⠀⠀⠀ ...</pre>  <!-- mi espada del cursor pasada a braille -->
+  <p class="hablemos__t">¿hablemos?</p> <a href="mailto:...">correo</a>
+  <a class="hablemos__btn" href="mailto:...">sí</a> <button class="hablemos__btn hablemos__no">no</button>
+</div>
+```
+
+* **Aceptado:** una ventana tipo programa ("sof.me.exe") que aparece en el home a los 4,5 segundos, una vez por visita, con mi espada en braille, "¿hablemos?" en mieszkanie9 y solo mi correo.
+* **Aceptado:** "sí" abre el correo; "no" o ✕ la cierran con un tajo de la espada y destellos ⭒; se puede mover tomándola de la barra.
+* **Rechazado:** CV descargable, número de teléfono (por confidencialidad) y lo plateado.
