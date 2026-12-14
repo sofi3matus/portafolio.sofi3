@@ -7,7 +7,7 @@
   <meta name="description" content="sof.me es un concepto visual lleno de procesos, siendo esta una bitácora personal de proyectos de Sofíe Matus.">
   <link rel="preload" href="fonts/BlinkMacSystemFont.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="icon" href="assets/espada-cursor.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=1215c">
+  <link rel="stylesheet" href="styles.css?v=1215d">
 </head>
 <body>
   <div class="sword" aria-hidden="true"><img src="assets/espada.png" alt=""></div>
@@ -55,35 +55,16 @@
 
       <p class="signature"><span class="signature__logo">sof.me</span><span class="star">⭒</span><span>concepto visual</span></p>
 
-      <!-- ¿hablemos?: ventana con neón plateado sobre el home desenfocado -->
-      <div class="hablemos" hidden>
-        <div class="hablemos__ventana" role="dialog" aria-modal="false" aria-labelledby="hablemos-t">
+      <!-- ¿hablemos?: ventanita simple con la espada del cursor clavada en el borde -->
+      <div class="hablemos" role="dialog" aria-modal="false" aria-labelledby="hablemos-t" hidden>
+        <img class="hablemos__espada" src="assets/espada.png" alt="" aria-hidden="true">
+        <div class="hablemos__ventana">
           <div class="hablemos__barra"><span>sof.me.exe</span><button type="button" class="hablemos__x" aria-label="Cerrar">✕</button></div>
-          <div class="hablemos__cuerpo">
-            <pre class="hablemos__espada" aria-hidden="true">⠀⠀⠀⢠⡄⠀⠀⠀
-⠀⠀⠀⢸⡇⠀⠀⠀
-⠀⣠⣄⣸⣇⣠⣄⠀
-⠀⠀⠈⢹⡏⠁⠀⠀
-⠀⠀⠀⢸⡇⠀⠀⠀
-⠀⠀⠀⢸⡇⠀⠀⠀
-⠀⠀⠀⢸⡇⠀⠀⠀
-⠀⠀⠀⢸⡇⠀⠀⠀
-⠀⠀⠀⢸⡇⠀⠀⠀
-⠀⠀⠀⢸⡇⠀⠀⠀
-⠀⠀⠀⠈⠁⠀⠀⠀</pre>
-            <div class="hablemos__texto">
-              <p class="hablemos__t" id="hablemos-t">¿hablemos?</p>
-            </div>
-          </div>
+          <p class="hablemos__t" id="hablemos-t">¿hablemos?</p>
           <div class="hablemos__botones">
             <a class="hablemos__btn" href="mailto:sofia.matus1@mail.udp.cl?subject=hola%20%F0%9F%99%82">sí</a>
             <button type="button" class="hablemos__btn hablemos__no">no</button>
           </div>
-          <span class="hablemos__sticker" aria-hidden="true">say something.</span>
-          <span class="hablemos__brillo hablemos__brillo--1" aria-hidden="true">✦</span>
-          <span class="hablemos__brillo hablemos__brillo--2" aria-hidden="true">✦</span>
-          <span class="hablemos__brillo hablemos__brillo--3" aria-hidden="true">✦</span>
-          <span class="hablemos__brillo hablemos__brillo--4" aria-hidden="true">✦</span>
         </div>
       </div>
 
@@ -94,6 +75,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=1215c"></script>
+  <script src="script.js?v=1215d"></script>
 </body>
 </html>

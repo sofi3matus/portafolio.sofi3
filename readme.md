@@ -788,3 +788,18 @@ const PUNTOS = [[0,0],[50,0],[100,0],[100,50],[100,100],[50,100],[0,100],[0,50]]
 * **Aceptado:** fondo desenfocado, ventana con neón plateado, barra y botones cromados, "¿hablemos?" borroso con aberración de color, destellos ✦ y un sticker negro "say something." sacado de mi metrocard.
 * **Aceptado:** mi correo ya no se ve en ninguna parte; "sí", "contacto" y "hablemos :)" abren el correo con el asunto "hola 🙂".
 * **Aceptado:** el boleto escolar editado por mí, recortado como objeto; "02 metrocard" sin texto y "07 mi tatuaje y hago journal".
+
+## Consulta IA: ¿hablemos? como un detalle
+
+**Prompt usado:**
+> creo que te fuiste a la verga con el pop up la verdad, mejor que sea un detallito, que no se borre toda la página cuando se abra esto y que no sea tan deslumbrante el ¿hablemos? y el say something nunca te dije que lo pusieras [...] importante que ocupes la blinkmacsystem de tipografía, creo que quiero algo más simplista, pero una espada que clave y que se vea así como un elemento más 3d
+
+**Código después:**
+```css
+/* la espada del cursor cae y queda clavada: la punta se esconde detrás del borde de la ventana */
+.hablemos__espada { position: absolute; bottom: calc(100% - 38px); filter: contrast(1.15) drop-shadow(4px 8px 6px rgba(0,0,0,.3)); }
+```
+
+* **Aceptado:** una ventanita chica en BlinkMacSystemFont, sin desenfocar la página, con "¿hablemos?", sí y no.
+* **Aceptado:** la espada 3D del cursor (espada.png) que cae y se clava en el borde, y la ventana se sacude un poco con el golpe.
+* **Rechazado:** el fondo desenfocado, el neón plateado, los destellos, el "¿hablemos?" con aberración de color y el sticker "say something." (no lo pedí).

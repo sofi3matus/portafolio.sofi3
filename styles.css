@@ -1134,131 +1134,78 @@ figure.is-missing::after {
 .insp__lista li.is-activo { color: var(--ink); border-bottom-color: var(--sel); }
 
 /* =========================================================
-   ¿HABLEMOS? — ventana con neón plateado, el home queda desenfocado detrás
+   ¿HABLEMOS? — ventanita simple; la espada del cursor cae y se clava en el borde
    ========================================================= */
 .hablemos {
   position: fixed;
-  inset: 0;
+  left: 50%;
+  bottom: max(80px, 13vh);
+  translate: -50% 0;
   z-index: 70;
-  display: grid;
-  place-items: center;
-  background: rgba(236, 239, 244, .28);
-  backdrop-filter: blur(7px) saturate(1.15);
-  -webkit-backdrop-filter: blur(7px) saturate(1.15);
-  animation: hablemos-fondo .5s ease-out backwards;
+  width: max(230px, calc(280 * var(--u)));
+  font-family: var(--sans);
+  font-size: max(12px, calc(15 * var(--u)));
 }
 .hablemos[hidden] { display: none; }
-@keyframes hablemos-fondo { from { opacity: 0; } }
 .hablemos__ventana {
-  --plata: #f3f5f8;
   position: relative;
-  width: max(310px, calc(430 * var(--u)));
-  background: linear-gradient(165deg, #ffffff 0%, #eef0f4 45%, #d9dde4 100%);
-  border: 2px solid var(--plata);
-  border-radius: 6px;
-  /* el neón plateado */
-  box-shadow:
-    0 0 0 1px #a7aeb8,
-    0 0 6px 2px rgba(255, 255, 255, .95),
-    0 0 20px 6px rgba(210, 218, 230, .9),
-    0 0 55px 14px rgba(170, 182, 200, .55);
-  font-size: max(12px, calc(16 * var(--u)));
-  animation: hablemos-entra .6s cubic-bezier(.3, 1.6, .5, 1) backwards, hablemos-neon 3.2s 1s ease-in-out infinite;
+  z-index: 2;                               /* tapa la punta: la espada queda "clavada" */
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  animation: hablemos-golpe .35s .62s ease-out backwards;
 }
-@keyframes hablemos-entra { from { opacity: 0; transform: translateY(24px) scale(.88); } }
-/* el neón respira, como un letrero en una vitrina */
-@keyframes hablemos-neon {
-  50% { box-shadow: 0 0 0 1px #a7aeb8, 0 0 9px 3px #fff, 0 0 28px 9px rgba(215, 223, 235, .95), 0 0 70px 18px rgba(170, 182, 200, .65); }
+/* cuando la espada se clava, la ventana se sacude apenas */
+@keyframes hablemos-golpe {
+  0%   { transform: translateY(0); }
+  35%  { transform: translateY(5px) rotate(.6deg); }
+  70%  { transform: translateY(-1px) rotate(-.3deg); }
+  100% { transform: none; }
 }
 .hablemos__barra {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 7px 8px 7px 12px;
-  background: linear-gradient(180deg, #fbfcfd, #c9ced6 55%, #e3e6eb);   /* barra cromada */
-  border-bottom: 1px solid #a7aeb8;
-  border-radius: 4px 4px 0 0;
-  font-size: .72em; text-transform: uppercase; letter-spacing: .28em;
+  padding: 5px 6px 5px 10px;
+  border-bottom: 1px solid var(--ink);
+  font-size: .78em; letter-spacing: .02em;
   cursor: grab; user-select: none; touch-action: none;
 }
-.hablemos__x { width: 22px; height: 20px; padding: 0; font: inherit; font-size: 12px; letter-spacing: 0; line-height: 18px; color: var(--ink); background: linear-gradient(#fff, #d4d8de); border: 1px solid #8f96a1; border-radius: 3px; cursor: pointer; }
-.hablemos__x:hover { background: var(--ink); color: #fff; }
-.hablemos__cuerpo { display: flex; align-items: center; gap: 1.1em; padding: 22px 22px 8px; }
-.hablemos__espada {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: max(10px, calc(14 * var(--u)));
-  line-height: 1.05;
-  letter-spacing: 0;
-  color: #4b525c;
-  text-shadow: 0 0 6px #fff;
-  animation: hablemos-espada .7s .15s cubic-bezier(.4, 1.8, .5, 1) backwards;
-}
-@keyframes hablemos-espada { from { transform: translateY(-34px) rotate(-18deg); opacity: 0; } }
-/* "¿hablemos?" borroso y con aberración de color, como un aviso de oferta */
-.hablemos__t {
-  margin: 0;
-  font-weight: 700;
-  font-size: max(30px, calc(46 * var(--u)));
-  line-height: .95;
-  letter-spacing: -0.06em;
-  color: #fff;
-  text-shadow:
-    -2px 0 rgba(255, 40, 90, .55),
-    2px 0 rgba(30, 90, 255, .55),
-    0 0 6px #fff,
-    0 0 16px rgba(180, 192, 210, .95),
-    0 0 30px rgba(130, 145, 170, .8);
-  filter: blur(.3px);
-}
-.hablemos__mail { display: inline-block; margin-top: .7em; letter-spacing: -0.04em; border-bottom: 1px solid currentColor; word-break: break-all; }
-.hablemos__botones { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 16px 18px; }
+.hablemos__x { width: 20px; height: 18px; padding: 0; font: inherit; font-size: 11px; line-height: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--ink); cursor: pointer; }
+.hablemos__x:hover { background: var(--ink); color: var(--bg); }
+.hablemos__t { margin: 0; padding: 18px 14px 6px; font-size: 1.35em; letter-spacing: -0.05em; }
+.hablemos__botones { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 12px 12px; }
 .hablemos__btn {
-  min-width: 74px; padding: 6px 14px;
+  min-width: 58px; padding: 4px 10px;
   font: inherit; font-size: .9em; text-align: center; color: var(--ink);
-  background: linear-gradient(180deg, #ffffff, #cfd4db 60%, #eef0f3);    /* botón cromado */
-  border: 1px solid #8f96a1;
-  border-radius: 999px;
-  box-shadow: 0 0 8px rgba(255, 255, 255, .9), inset 0 1px 0 #fff;
-  cursor: pointer;
-  transition: box-shadow .2s, translate .1s;
+  background: var(--bg); border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer; transition: translate .1s, box-shadow .1s;
 }
-.hablemos__btn:hover { box-shadow: 0 0 14px 3px #fff, 0 0 26px 6px rgba(190, 200, 215, .9), inset 0 1px 0 #fff; }
-.hablemos__btn:active { translate: 0 1px; }
-/* sticker negro, sacado de mi metrocard: "if you see something, say something." */
-.hablemos__sticker {
+.hablemos__btn:hover { background: var(--ink); color: var(--bg); }
+.hablemos__btn:active { translate: 2px 2px; box-shadow: none; }
+/* la espada: la misma imagen 3D del cursor, con sombra para que se sienta objeto */
+.hablemos__espada {
   position: absolute;
-  left: -22px;
-  bottom: -18px;
-  padding: .55em 1.1em;
-  background: #0b0b0b;
-  color: #fff;
-  border-radius: 50%;
-  font-weight: 700;
-  font-style: italic;
-  font-size: .95em;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  rotate: -9deg;
-  box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255, 255, 255, .8);
+  z-index: 1;
+  right: 12%;
+  bottom: calc(100% - 38px);               /* la punta queda escondida tras el borde */
+  width: max(70px, calc(96 * var(--u)));
+  height: auto;
+  rotate: 14deg;
+  transform-origin: 50% 100%;
+  filter: contrast(1.15) drop-shadow(4px 8px 6px rgba(0, 0, 0, .3));
   pointer-events: none;
+  animation: hablemos-clava .6s cubic-bezier(.55, 0, .85, .3) backwards;
 }
-/* destellos plateados */
-.hablemos__brillo {
-  position: absolute;
-  color: #fff;
-  text-shadow: 0 0 6px #fff, 0 0 14px #b9c3d2;
-  pointer-events: none;
-  animation: hablemos-brillo 2.4s ease-in-out infinite;
+@keyframes hablemos-clava {
+  from { transform: translateY(-140px) rotate(-25deg); opacity: 0; }
+  60%  { opacity: 1; }
+  to   { transform: none; }
 }
-.hablemos__brillo--1 { top: -16px; right: 18%; font-size: 26px; }
-.hablemos__brillo--2 { top: 38%;  right: -14px; font-size: 18px; animation-delay: .6s; }
-.hablemos__brillo--3 { bottom: 26%; left: -12px; font-size: 14px; animation-delay: 1.2s; }
-.hablemos__brillo--4 { top: 22%;  left: 38%; font-size: 12px; animation-delay: 1.8s; }
-@keyframes hablemos-brillo { 0%, 100% { opacity: .15; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1.15) rotate(25deg); } }
-/* al cerrar: tajo de la espada y todo se desvanece */
-.hablemos.is-cerrando { animation: hablemos-sale .55s .18s ease-in forwards; }
-.hablemos.is-cerrando .hablemos__espada { animation: hablemos-tajo .3s ease-in forwards; }
-@keyframes hablemos-tajo { to { transform: rotate(-75deg) translateX(-10px); } }
-@keyframes hablemos-sale { to { opacity: 0; } }
+.hablemos__ventana, .hablemos__espada { animation-fill-mode: backwards; }
+/* al cerrar: la espada sale y la ventana se va */
+.hablemos.is-cerrando .hablemos__espada { animation: hablemos-sale-espada .35s ease-in forwards; }
+.hablemos.is-cerrando .hablemos__ventana { animation: hablemos-sale .4s .2s ease-in forwards; }
+@keyframes hablemos-sale-espada { to { transform: translateY(-120px) rotate(20deg); opacity: 0; } }
+@keyframes hablemos-sale { to { opacity: 0; transform: translateY(10px); } }
 
 /* =========================================================
    CELULAR  (≤ 640px) — todo pasa a una columna
@@ -1339,8 +1286,7 @@ figure.is-missing::after {
   .about .topbar       { order: -2; }
   .about__text         { order: -1; width: calc(300 * var(--m)); margin: calc(150 * var(--m)) auto calc(40 * var(--m)); font-size: max(14px, calc(15 * var(--m))); }
   .about__img--collage { width: 72%; align-self: flex-end; margin: 32px 16px 0 0; }
-  .hablemos__ventana { width: min(330px, 86vw); }
-  .hablemos__sticker { left: -8px; }
+  .hablemos { bottom: 84px; width: min(260px, 80vw); }
   .insp { width: auto; margin: 64px 16px 0; }
   .insp__hint { display: none; }
   .insp__mesa { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; align-items: center; margin-top: 28px; }
@@ -1423,7 +1369,7 @@ figure.is-missing::after {
 
 /* menos movimiento */
 @media (prefers-reduced-motion: reduce) {
-  .hablemos, .hablemos__ventana, .hablemos__espada, .hablemos__brillo { animation: none !important; }
+  .hablemos__ventana, .hablemos__espada { animation: none !important; }
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;

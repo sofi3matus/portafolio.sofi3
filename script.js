@@ -472,45 +472,34 @@
     }));
   }
 
-  /* ---------- 4f. ¿HABLEMOS?: ventana que aparece una vez por visita en el home ---------- */
-  const fondoH = document.querySelector(".hablemos");
-  if (fondoH) {
-    const ventana = fondoH.querySelector(".hablemos__ventana");
+  /* ---------- 4f. ¿HABLEMOS?: ventanita que aparece una vez por visita en el home ---------- */
+  const ventanaH = document.querySelector(".hablemos");
+  if (ventanaH) {
     const KEY_H = "sofme-hablemos";
     let vista = false;
     try { vista = sessionStorage.getItem(KEY_H) === "1"; } catch (e) {}
     const marcar = () => { try { sessionStorage.setItem(KEY_H, "1"); } catch (e) {} };
-    const cerrar = (conTajo) => {
+    const cerrar = () => {
       marcar();
-      if (reduceMotion) { fondoH.hidden = true; return; }
-      const r = ventana.querySelector(".hablemos__espada").getBoundingClientRect();
-      if (conTajo) sparkle(r.left + r.width / 2, r.top + r.height / 2, 8);
-      fondoH.classList.add("is-cerrando");
-      setTimeout(() => { fondoH.hidden = true; fondoH.classList.remove("is-cerrando"); }, 800);
+      if (reduceMotion) { ventanaH.hidden = true; return; }
+      ventanaH.classList.add("is-cerrando");
+      setTimeout(() => { ventanaH.hidden = true; ventanaH.classList.remove("is-cerrando"); }, 650);
     };
-    if (!vista) setTimeout(() => {
-      fondoH.hidden = false;
-      if (!reduceMotion) {
-        const r = ventana.querySelector(".hablemos__espada").getBoundingClientRect();
-        setTimeout(() => sparkle(r.left + r.width / 2, r.bottom - 6, 5), 650);   // la espada se clava
-      }
-    }, 4500);
-    ventana.querySelector(".hablemos__x").addEventListener("click", () => cerrar(false));
-    ventana.querySelector(".hablemos__no").addEventListener("click", () => cerrar(true));
-    fondoH.addEventListener("click", (e) => { if (e.target === fondoH) cerrar(false); });   // click fuera
-    ventana.querySelectorAll('a[href^="mailto"]').forEach((a) => a.addEventListener("click", marcar));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !fondoH.hidden) cerrar(false); });
-    // se puede mover tomándola de la barra, como una ventana de verdad
-    const barra = ventana.querySelector(".hablemos__barra");
+    if (!vista) setTimeout(() => { ventanaH.hidden = false; }, 4500);
+    ventanaH.querySelector(".hablemos__x").addEventListener("click", cerrar);
+    ventanaH.querySelector(".hablemos__no").addEventListener("click", cerrar);
+    ventanaH.querySelectorAll('a[href^="mailto"]').forEach((a) => a.addEventListener("click", marcar));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !ventanaH.hidden) cerrar(); });
+    // se puede mover tomándola de la barra
+    const barra = ventanaH.querySelector(".hablemos__barra");
     barra.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button")) return;
-      const r = ventana.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
-      const x0 = r.left, y0 = r.top;
+      const r = ventanaH.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
       barra.setPointerCapture(e.pointerId);
       const mover = (ev) => {
-        const x = Math.max(0, Math.min(innerWidth - r.width, ev.clientX - dx));
-        const y = Math.max(0, Math.min(innerHeight - r.height, ev.clientY - dy));
-        ventana.style.translate = `${x - x0}px ${y - y0}px`;
+        ventanaH.style.left = Math.max(0, Math.min(innerWidth - r.width, ev.clientX - dx)) + "px";
+        ventanaH.style.top = Math.max(60, Math.min(innerHeight - r.height, ev.clientY - dy)) + "px";
+        ventanaH.style.bottom = "auto"; ventanaH.style.translate = "none";
       };
       const soltar = () => { barra.removeEventListener("pointermove", mover); barra.removeEventListener("pointerup", soltar); };
       barra.addEventListener("pointermove", mover);
