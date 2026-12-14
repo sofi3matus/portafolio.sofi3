@@ -822,3 +822,4 @@ const PUNTOS = [[0,0],[50,0],[100,0],[100,50],[100,100],[50,100],[0,100],[0,50]]
 
 * **Aceptado:** arriba solo mi texto; la Galería Alessandri pasa a "cosas que me inspiran" como 08 ("lugar donde crecí en concepción").
 * **Aceptado:** el collage de crisis existencial sale de sobre mí, porque ya tiene su propia página en el índice.
+* **Aceptado:** ¿hablemos? aparece al segundo (antes 4,5 s) y se enciende titilando con un saltito; la espada cae y se clava justo después.

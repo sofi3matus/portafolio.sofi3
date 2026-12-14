@@ -485,7 +485,7 @@
       ventanaH.classList.add("is-cerrando");
       setTimeout(() => { ventanaH.hidden = true; ventanaH.classList.remove("is-cerrando"); }, 650);
     };
-    if (!vista) setTimeout(() => { ventanaH.hidden = false; }, 4500);
+    if (!vista) setTimeout(() => { ventanaH.hidden = false; }, 1200);
     ventanaH.querySelector(".hablemos__x").addEventListener("click", cerrar);
     ventanaH.querySelectorAll('a[href^="mailto"]').forEach((a) => a.addEventListener("click", marcar));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !ventanaH.hidden) cerrar(); });

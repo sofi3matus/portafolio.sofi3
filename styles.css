@@ -1154,8 +1154,19 @@ figure.is-missing::after {
   background: var(--bg);
   border: 1px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
-  animation: hablemos-golpe .35s .62s ease-out backwards;
+  animation: hablemos-titila .5s steps(1, end) backwards, hablemos-pop .45s cubic-bezier(.3, 1.8, .5, 1) backwards, hablemos-golpe .3s .78s ease-out;
 }
+/* se enciende como una luz que parpadea */
+@keyframes hablemos-titila {
+  0%   { opacity: 0; }
+  15%  { opacity: 1; }
+  25%  { opacity: .15; }
+  40%  { opacity: 1; }
+  52%  { opacity: .35; }
+  64%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes hablemos-pop { from { transform: scale(.82) rotate(-2deg); } }
 /* cuando la espada se clava, la ventana se sacude apenas */
 @keyframes hablemos-golpe {
   0%   { transform: translateY(0); }
@@ -1197,14 +1208,13 @@ figure.is-missing::after {
   transform-origin: 50% 100%;
   filter: contrast(1.15) drop-shadow(4px 8px 6px rgba(0, 0, 0, .3));
   pointer-events: none;
-  animation: hablemos-clava .6s cubic-bezier(.55, 0, .85, .3) backwards;
+  animation: hablemos-clava .42s .38s cubic-bezier(.55, 0, .85, .3) backwards;
 }
 @keyframes hablemos-clava {
   from { transform: translateY(-140px) rotate(-25deg); opacity: 0; }
   60%  { opacity: 1; }
   to   { transform: none; }
 }
-.hablemos__ventana, .hablemos__espada { animation-fill-mode: backwards; }
 /* al cerrar: la espada sale y la ventana se va */
 .hablemos.is-cerrando .hablemos__espada { animation: hablemos-sale-espada .35s ease-in forwards; }
 .hablemos.is-cerrando .hablemos__ventana { animation: hablemos-sale .4s .2s ease-in forwards; }
