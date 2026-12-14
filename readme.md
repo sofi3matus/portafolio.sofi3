@@ -709,3 +709,14 @@ tirasCx.addEventListener("pointerdown", (e) => { /* crea la estampa y la arrastr
 * **Aceptado:** las capas como eran de verdad: 2 papeles vegetales, spray, tinta (visualmente como algo podrido) y decollage.
 * **Aceptado:** el relato del prepicado: la idea era que las personas fueran quitando los ¿lo ves? para interactuar.
 * **Rechazado:** la descripción inventada, la frase de Alfredo Jaar, el texto "a veces me pongo detrás de personas...", "hecho en primer año", "la gente pasa", "pegándola" (se estaba quitando el prepicado) y la canción de Cerati.
+
+## Consulta IA: crisis existencial, capas y textos corregidos
+
+**Prompt usado:**
+> lo otro que te equivocaste de nuevo ya que las primeras dos están bien pero después donde dice spray, pusiste primero la tinta negra y primero es el spray este, tambien en el texto pusiste que era tinta y es todo spray [...] arriba donde dice provocar una crisis existencial mejor borrarlo y reemplazarlo por: en la vía publica
+
+* **Aceptado:** "en la vía pública" como bajada del título, "conceptos" en gris y los tres conceptos en negro sin subrayado.
+* **Aceptado:** las capas 3 y 4 son spray (colores vibrantes y negro), todo el texto de las capas en minúsculas, y "parte del proceso" al final.
+* **Aceptado:** las fotos de las capas llevan número de versión (`capa-3.jpg?v=1214b`), porque al cambiarles el nombre el navegador seguía mostrando las antiguas.
+* **Rechazado:** "quitando el prepicado ¿lo ves?" bajo el video.
+* **Aceptado:** sumar mi frase del PDF bajo los conceptos: "Una crisis existencial que viene desde qué somos, el cuestionamiento de la vida y la incertidumbre que existe detrás, sin tener noción de lo que sigue o la disociación del presente."
