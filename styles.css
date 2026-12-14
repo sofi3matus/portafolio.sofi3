@@ -280,7 +280,7 @@ figure.is-missing::after {
    y deja la franja en el flujo para que pueda quedar "sticky" */
 .hero::before,
 .about::before { content: ""; display: block; height: calc(1127 * var(--u)); }
-.about::before { height: calc(910 * var(--u)); }   /* arriba solo queda el texto, la galería y el collage */
+.about::before { height: calc(560 * var(--u)); }   /* arriba solo queda el texto */   /* arriba solo queda el texto, la galería y el collage */
 
 .hero__list {
   position: absolute;
@@ -379,7 +379,7 @@ figure.is-missing::after {
   position: absolute;
   left: 50%;
   translate: -50% 0;
-  top: calc(370 * var(--u));
+  top: calc(210 * var(--u));
   width: calc(418 * var(--u));
   text-align: center;
   font-size: max(12px, calc(18 * var(--u)));
@@ -1116,6 +1116,7 @@ figure.is-missing::after {
 .insp-obj--5 { left: calc(70 * var(--u));   top: calc(360 * var(--u)); width: calc(210 * var(--u)); }
 .insp-obj--6 { left: calc(350 * var(--u));  top: calc(400 * var(--u)); width: calc(290 * var(--u)); --rot: 2deg; }
 .insp-obj--7 { left: calc(700 * var(--u));  top: calc(430 * var(--u)); width: calc(290 * var(--u)); --rot: -1deg; }
+.insp-obj--8 { left: calc(1080 * var(--u)); top: calc(-10 * var(--u)); width: calc(195 * var(--u)); --rot: 3deg; }
 
 .insp__lista {
   list-style: none;

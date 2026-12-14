@@ -813,3 +813,12 @@ const PUNTOS = [[0,0],[50,0],[100,0],[100,50],[100,100],[50,100],[0,100],[0,50]]
 * **Aceptado:** en ¿hablemos? solo queda el botón "sí" (se cierra con ✕ o Esc).
 * **Aceptado:** mi ⭒ al lado de "¿hablemos?", titilando suave.
 * **Aceptado:** el correo se abre con el asunto "hola ⭒" (mi estrella) en vez de "hola 🙂".
+* **Aceptado:** el boleto escolar recortado de mi foto sobre el celular (la más nítida) y un poco borroso, como las referencias.
+
+## Consulta IA: sobre mí ordenado
+
+**Prompt usado:**
+> no sé si está bien que ponga dos imagenes a los extremos de cada uno y las imagenes de abajo son cosas que me inspiran? esta medio raro / Sí, ordénalo
+
+* **Aceptado:** arriba solo mi texto; la Galería Alessandri pasa a "cosas que me inspiran" como 08 ("lugar donde crecí en concepción").
+* **Aceptado:** el collage de crisis existencial sale de sobre mí, porque ya tiene su propia página en el índice.
