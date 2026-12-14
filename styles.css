@@ -905,6 +905,12 @@ figure.is-missing::after {
 .crisis .project__desc,
 .crisis .project__ficha { width: calc(640 * var(--u)); }
 .crisis { --vegetal: rgba(250, 250, 248, .58); }
+/* "intervención pública" sobre el título, para que se lea desde el inicio */
+.cx-kicker { margin: 0 0 calc(18 * var(--u)); font-size: max(11px, calc(15 * var(--u))); text-transform: uppercase; letter-spacing: .32em; }
+/* los tres conceptos, como palabras sueltas con su etiqueta */
+.crisis .cx-conceptos { width: calc(640 * var(--u)); margin: calc(34 * var(--u)) auto 0; justify-content: flex-start; gap: .6em 1.6em; letter-spacing: .24em; }
+.cx-conceptos__label { color: var(--grey-text); }
+.crisis .project__desc { font-size: max(16px, calc(26 * var(--u))); }
 
 /* --- las capas: la pieza real, una sobre otra --- */
 .cx-capas {
@@ -939,6 +945,7 @@ figure.is-missing::after {
 .cx-capa:nth-child(2) { --n: 1; }
 .cx-capa:nth-child(3) { --n: 2; }
 .cx-capa:nth-child(4) { --n: 3; }
+.cx-capa:nth-child(5) { --n: 4; }
 .cx-capa img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* la de arriba se levanta un poquito al pasar, como una esquina despegada */
 .cx-pila:hover .cx-capa.is-arriba { transform: rotateX(-7deg); }
@@ -980,7 +987,7 @@ figure.is-missing::after {
   position: relative;
   padding: calc(46 * var(--u)) calc(40 * var(--u)) 0;
   /* el decollage de fondo se ve borroso a través del vegetal */
-  background: url(img/crisis/capa-4.jpg) center 70% / cover;
+  background: url(img/crisis/capa-5.jpg) center 70% / cover;
   rotate: .6deg;
   box-shadow: 0 18px 30px -24px rgba(0, 0, 0, .5);
 }
@@ -1021,13 +1028,15 @@ figure.is-missing::after {
   transition: rotate .3s, scale .3s, box-shadow .3s;
 }
 .cx-estampa.is-agarrada { cursor: grabbing; scale: 1.08; rotate: 0deg; box-shadow: 0 22px 30px -12px rgba(0, 0, 0, .4); }
+.cx-loves__relato { width: calc(560 * var(--u)); margin: calc(30 * var(--u)) auto 0; font-size: max(13px, calc(19 * var(--u))); line-height: 1.4; letter-spacing: -0.05em; text-align: left; }
 .cx-loves__cuenta { margin: calc(18 * var(--u)) 0 0; font-size: max(10px, calc(14 * var(--u))); text-transform: uppercase; letter-spacing: .28em; color: var(--grey-text); }
 
 /* --- el texto --- */
 .cx-texto { width: calc(640 * var(--u)); margin: calc(190 * var(--u)) auto 0; font-size: max(13px, calc(20 * var(--u))); line-height: 1.4; letter-spacing: -0.06em; }
 .cx-texto p { margin: 0 0 1em; }
 .cx-texto__titulo { font-weight: 700; font-size: max(20px, calc(36 * var(--u))); line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 1.2em !important; }
-.cx-conceptos { display: flex; gap: 2.2em; margin-top: 2em !important; font-size: max(10px, calc(14 * var(--u))); text-transform: uppercase; letter-spacing: .28em; }
+.cx-conceptos { display: flex; flex-wrap: wrap; gap: .6em 2.2em; font-size: max(11px, calc(15 * var(--u))); text-transform: uppercase; letter-spacing: .28em; }
+.cx-conceptos span:not(.cx-conceptos__label) { border-bottom: 1px solid currentColor; padding-bottom: 3px; }
 
 /* --- en la calle: suelto, como pegado en un muro --- */
 .cx-calle, .cx-proceso { position: relative; width: calc(1300 * var(--u)); margin: calc(190 * var(--u)) auto 0; }
@@ -1145,8 +1154,9 @@ figure.is-missing::after {
   .cx-vegetal { padding: 26px 18px 0; }
   .cx-tiras { grid-template-columns: repeat(5, 1fr); }
   .cx-tira:nth-child(6) { border-left: 0; }
-  .cx-texto { width: auto; margin: 72px 20px 0; font-size: 15px; }
-  .cx-conceptos { gap: 1.2em; letter-spacing: .2em; flex-wrap: wrap; }
+  .crisis .cx-conceptos { width: auto; margin: 22px calc(37 * var(--m)) 0 calc(48 * var(--m)); gap: .5em 1.2em; letter-spacing: .2em; }
+  .crisis .project__desc { font-size: 18px; }
+  .cx-loves__relato { width: auto; font-size: 15px; }
   .cx-calle, .cx-proceso { width: auto; height: auto; margin: 72px 16px 0; display: flex; flex-direction: column; gap: 28px; }
   .cx-proceso { margin-bottom: 60px; }
   .cx-calle figure, .cx-proceso figure, .cx-proceso__notas { position: static; width: 100% !important; }

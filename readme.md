@@ -691,3 +691,21 @@ tirasCx.addEventListener("pointerdown", (e) => { /* crea la estampa y la arrastr
 * **Aceptado:** el prepicado ¿lo ves? en papel vegetal digital: cada tira se arranca y se deja en cualquier parte de la página, como las estampillas de la referencia.
 * **Aceptado:** mi texto oficial, la calle (dos videos en loop y fotos de la puerta) y el proceso (archivo digital, la capa negra de frente y los referentes).
 * **Aceptado:** el proyecto entra como 4.º en el índice del home ("intervención") y la foto del collage en sobre mí lleva a la página.
+
+## Consulta IA: crisis existencial, corregida con mis palabras
+
+**Prompt usado:**
+> quiero que en crisis existencial se logre ver que dice intervención publica en el inicio, también quiero que no sea algo inventado. no quiero que diga eso de alfredo jaar porque es muy cuenteado y eso nos dijo la profe [...] son dos capas de papel vegetal, despues está lo de tinta y spray pero es sólo spray [...] lo de abajo también es tinta, lo que digo que es como "envenenado"
+
+**Código después:**
+```html
+<p class="cx-kicker">intervención pública</p>
+<h1 class="project__title">CRISIS EXISTENCIAL</h1>
+<p class="project__desc">Provocar una crisis existencial.</p>
+<p class="cx-conceptos"><span class="cx-conceptos__label">conceptos</span><span>vacío</span><span>cuestionamiento</span><span>incertidumbre</span></p>
+```
+
+* **Aceptado:** "intervención pública" arriba del título y los tres conceptos marcados como conceptos.
+* **Aceptado:** las capas como eran de verdad: 2 papeles vegetales, spray, tinta (visualmente como algo podrido) y decollage.
+* **Aceptado:** el relato del prepicado: la idea era que las personas fueran quitando los ¿lo ves? para interactuar.
+* **Rechazado:** la descripción inventada, la frase de Alfredo Jaar, el texto "a veces me pongo detrás de personas...", "hecho en primer año", "la gente pasa", "pegándola" (se estaba quitando el prepicado) y la canción de Cerati.
