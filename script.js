@@ -217,11 +217,9 @@
       if (!reduceMotion) sparkle(r.left + r.width / 2, r.top + r.height / 2, 8);
       btn.classList.add("is-leaving");
       dissolve(true);
-      const sameSite = document.referrer && new URL(document.referrer, location.href).origin === location.origin;
       setTimeout(() => {
         const go = () => {
-          if (sameSite && history.length > 1) history.back();
-          else location.href = btn.getAttribute("href");
+          location.href = btn.getAttribute("href");   // siempre directo al inicio, no a la página anterior
         };
         if (window.__sofmeLeave) window.__sofmeLeave(go); else go();
       }, reduceMotion ? 0 : 200);
