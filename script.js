@@ -482,7 +482,41 @@
       btnSi.addEventListener("click", (e) => {
         e.preventDefault();
         sello.classList.add("is-roto");
-        setTimeout(() => { window.location.href = btnSi.href; }, 450);
+        // las tachas se desclavan del borde y se juntan formando una estrella
+        const capa = ventanaH.querySelector(".tachas");
+        const tachas = [...ventanaH.querySelectorAll(".tachas img")];
+        const v = ventanaH.querySelector(".hablemos__ventana");
+        if (capa && tachas.length) {
+          const cx = v.offsetWidth / 2, cy = v.offsetHeight / 2;
+          const R = Math.max(70, v.offsetHeight * 0.95), r = R * 0.45;
+          // 30 puntos: cada punta, cada esquina interior y dos entre medio
+          const vert = [];
+          for (let k = 0; k < 10; k++) {
+            const ang = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r : R;
+            vert.push([cx + rr * Math.cos(ang), cy + rr * Math.sin(ang)]);
+          }
+          const pts = [];
+          vert.forEach((p, k) => { const q = vert[(k + 1) % 10]; for (let j = 0; j < 3; j++) pts.push([p[0] + (q[0] - p[0]) * j / 3, p[1] + (q[1] - p[1]) * j / 3]); });
+          // si faltan tachas, salen más desde el botón "sí"
+          const sr = sello.getBoundingClientRect(), vr = v.getBoundingClientRect();
+          while (tachas.length < pts.length) {
+            const img = document.createElement("img");
+            img.src = "img/tacha.png"; img.alt = "";
+            img.style.animation = "none";
+            img.style.left = sr.left - vr.left + sr.width / 2 + "px";
+            img.style.top = sr.top - vr.top + sr.height / 2 + "px";
+            capa.appendChild(img); tachas.push(img);
+          }
+          void capa.offsetWidth;   // que el navegador registre el punto de partida antes de moverlas
+          tachas.slice(0, pts.length).forEach((img, i) => {
+            img.style.animation = "none";
+            img.style.transition = `left .7s cubic-bezier(.5, -0.3, .3, 1.3) ${i * 0.02}s, top .7s cubic-bezier(.5, -0.3, .3, 1.3) ${i * 0.02}s`;
+            img.style.left = pts[i][0] + "px";
+            img.style.top = pts[i][1] + "px";
+          });
+          ventanaH.classList.add("is-estrella");
+        }
+        setTimeout(() => { window.location.href = btnSi.href; }, tachas.length ? 1900 : 450);
       });
     }
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !ventanaH.hidden) cerrar(); });

@@ -1749,3 +1749,10 @@ figure.is-missing::after {
 .logo:hover, .home-link:hover { color: #000; }
 /* los adornos de la letra salen de la caja: con este aire el filtro también los alcanza */
 .home-link, .signature__logo { padding: .18em .12em .28em .3em; margin: -.18em -.12em -.28em -.3em; }
+
+/* al apretar "sí": las tachas forman una estrella y la estrella da un giro */
+.tachas { position: absolute; inset: 0; pointer-events: none; }
+.hablemos.is-estrella .tachas { animation: tachas-gira 1s .85s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes tachas-gira { from { rotate: 0deg; } to { rotate: 72deg; } }
+.hablemos.is-estrella .tachas img { z-index: 4; }
+.hablemos.is-estrella .hablemos__t, .hablemos.is-estrella .hablemos__botones { opacity: .25; transition: opacity .4s; }   /* el texto se apaga: que se lea la estrella */
