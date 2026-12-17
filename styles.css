@@ -1667,3 +1667,28 @@ figure.is-missing::after {
   .hero__name { font-size: 19px; }
   .hero__list li, .hero__list li:nth-child(2), .hero__list li:nth-child(3), .hero__list li:nth-child(4) { padding: 16px 0 12px; }
 }
+
+/* =========================================================
+   VOLVER: simple, como el resto de la ficha
+   un "← volver" chico, gris, que se pone negro al pasar el mouse
+   ========================================================= */
+.back-star {
+  padding: 4px 8px 4px 0;
+  border-radius: 0;
+  background: rgba(255, 255, 255, .9);       /* se lee aunque pase sobre una foto */
+  gap: 0;
+}
+.back-star__art { display: none; }
+.back-star__label {
+  font-size: var(--f-texto);
+  letter-spacing: 0;
+  color: var(--grey-text);
+  white-space: nowrap;
+  transition: color .2s, transform .25s;
+  display: inline-block;
+}
+.back-star:hover .back-star__label { color: var(--ink); transform: translateX(-4px); }
+@media (max-width: 640px) {
+  .back-star { padding: 2px 6px 2px 0; }
+  .back-star__label { font-size: 13px; }
+}
