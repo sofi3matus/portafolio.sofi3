@@ -602,9 +602,21 @@
   // ewu: jengibres y stickers a los lados del texto de arriba
   const cabeza = document.querySelector(".ewu .project__head");
   if (cabeza) flotar(cabeza, "img/ewu-piezas", [
-    ["jengibre-2", 11, 34, -10, 95], ["jengibre-5", 17, 8, 8, 70], ["sticker-1", 21, 62, 0, 52], ["jengibre-8", 4, 70, 12, 80],
-    ["jengibre-4", 80, 8, 6, 80], ["jengibre-6", 90, 30, -8, 72], ["sticker-3", 78, 55, 0, 52], ["jengibre-1", 88, 72, 10, 70],
+    // en los espacios libres de la ficha: bajo el nombre y en los márgenes
+    ["jengibre-2", 18, 62, -10, 90], ["sticker-1", 31, 70, 0, 50], ["jengibre-8", 5, 70, 12, 76],
+    ["jengibre-4", 88, 32, 6, 78], ["sticker-3", 86, 80, 0, 50], ["jengibre-6", 93, 62, -8, 68],
   ]);
+
+  // colores de la ficha: al hacer clic en un color se copia su código, y dice "copiado" un ratito
+  document.querySelectorAll(".sistema__color").forEach((b) => {
+    const original = b.innerHTML;
+    b.addEventListener("click", () => {
+      navigator.clipboard && navigator.clipboard.writeText(b.dataset.hex);
+      b.classList.add("is-copiado");
+      b.innerHTML = `<i></i>copiado`;
+      setTimeout(() => { b.innerHTML = original; b.classList.remove("is-copiado"); }, 1100);
+    });
+  });
 
   /* ---------- 5. PORTADAS QUE REBOTAN (between ends) ---------- */
   // Misma idea que en tu sitio: cada portada rebota en los bordes como el logo del DVD.

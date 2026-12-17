@@ -1463,45 +1463,105 @@ figure.is-missing::after {
 }
 
 /* =========================================================
-   SISTEMA DE CATÁLOGO (igual en los 4 proyectos)
-   Un mismo sistema en los 4 proyectos, como catálogo de galería:
-   1. escala fija de tamaños de letra
-   2. encabezado de catálogo: N.º — qué es — año
-   3. pie: proyecto anterior / siguiente y firma
+   FICHA SOBRIA (igual en los 4 proyectos)
+   Como un catálogo: nombre y datos a la izquierda, texto a la derecha.
+   Una sola letra (Blink), casi todo del mismo tamaño, lo secundario en gris.
+   Lo mío queda en lo demás: el logo, la espada, el braille y lo que flota.
    ========================================================= */
-
-/* ---------- 1. los tamaños (siempre los mismos, en todo el sitio) ---------- */
 :root {
-  --t-titulo:   max(52px, calc(150 * var(--u)));  /* nombre del proyecto (Gopher, enorme) */
-  --gopher: "gopher", var(--sans);
-  --t-grande:   max(20px, calc(32 * var(--u)));   /* títulos dentro de la página y el pie */
-  --t-cuerpo:   max(13px, calc(20 * var(--u)));   /* textos */
-  --t-etiqueta: max(10px, calc(13 * var(--u)));   /* etiquetas en mayúscula espaciada */
+  --f-texto:  max(14px, calc(17 * var(--u)));   /* todo el texto de la ficha */
+  --f-titulo: max(18px, calc(26 * var(--u)));   /* nombre del proyecto */
+  --t-grande:   max(20px, calc(32 * var(--u)));
+  --t-cuerpo:   max(13px, calc(20 * var(--u)));
+  --t-etiqueta: max(10px, calc(13 * var(--u)));
 }
-/* títulos de proyecto en Gopher, enormes: casi de borde a borde */
-.project__title { font-family: var(--gopher); font-size: var(--t-titulo); line-height: .95; letter-spacing: -0.045em; }
-.fam-juego__titulo { font-family: var(--gopher); letter-spacing: -0.03em; }
-.project__desc, .project__rol, .cx-texto, .cx-loves__relato, .fam__texto { font-size: var(--t-cuerpo); }
+.cx-texto, .cx-loves__relato, .fam__texto { font-size: var(--t-cuerpo); }
 .cx-texto__titulo { font-size: var(--t-grande); }
-/* todas las etiquetas iguales: mayúscula chica y espaciada */
-.kicker, .project__ficha, .project__rol-label, .cx-conceptos, .crisis .cx-conceptos,
 .cx-loves__cuenta, .cx-lista li span, .cx-proceso__notas .project__tipo {
-  font-size: var(--t-etiqueta);
-  text-transform: uppercase;
-  letter-spacing: .3em;
+  font-size: var(--t-etiqueta); text-transform: uppercase; letter-spacing: .3em;
 }
-.project__rol-label { font-size: var(--t-etiqueta); }
 
-/* ---------- 2. encabezado de catálogo ---------- */
-.kicker {
-  display: flex; justify-content: center; gap: 1.6em;
-  margin: 0 0 calc(22 * var(--u));
+/* ---------- la ficha ---------- */
+.project__head {
+  display: grid;
+  grid-template-columns: calc(430 * var(--u)) calc(640 * var(--u));
+  column-gap: calc(120 * var(--u));
+  justify-content: center;
+  align-items: start;
+  text-align: left;
+}
+.project__head > * { grid-column: 2; width: auto !important; margin-left: 0 !important; margin-right: 0 !important; }
+
+.project__head .project__title {
+  grid-column: 1; grid-row: 1;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: var(--f-titulo);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-transform: lowercase;   /* nombres, datos y etiquetas: todo en minúscula, como en el inicio */
+}
+.project__head .project__title:hover { animation: none; }
+
+/* N.º 03 — juego, 2025 */
+.project__head .kicker {
+  grid-column: 1; grid-row: 2;
+  display: block;
+  margin: 6px 0 0;
+  font-size: var(--f-texto);
+  letter-spacing: 0;
   color: var(--grey-text);
 }
-.kicker span + span::before { content: "—"; margin-right: 1.6em; }
-.crisis .cx-conceptos { margin-top: calc(44 * var(--u)); }
+.project__head .kicker span:nth-child(2)::before { content: " — "; }
+.project__head .kicker span:nth-child(3)::before { content: ", "; }
 
-/* ---------- 3. pie de cada proyecto ---------- */
+.project__head .project__desc,
+.project__head .project__rol,
+.project__head .cx-frase {
+  margin-top: 0 !important;
+  margin-bottom: 1.1em;
+  font-size: var(--f-texto);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.project__head .project__desc { grid-row: 1 / span 2; }
+.project__head .project__rol-label,
+.project__head .cx-conceptos,
+.project__head .cx-conceptos__label,
+.project__head .project__ficha {
+  font-size: var(--f-texto);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.project__head .project__rol-label { display: block; margin: 0 0 .2em; color: var(--grey-text); }
+.project__head .cx-conceptos { margin: 0 0 1.1em !important; gap: 0 .9em; }
+.project__head .cx-conceptos__label { flex-basis: 100%; margin-bottom: .2em; }
+.project__head .project__ficha { margin-top: .2em; }
+.project__head .project__ficha a { border-bottom: 1px solid currentColor; padding-bottom: 1px; transition: color .2s; }
+.project__head .project__ficha a:hover { letter-spacing: 0; color: var(--grey-text); }
+
+/* ---------- colores y tipografías de cada proyecto (en la ficha) ---------- */
+.sistema { margin: 0 0 1.1em; font-size: var(--f-texto); line-height: 1.4; }
+.sistema > div { margin: 0 0 .7em; }
+.sistema dt { margin: 0 0 .2em; color: var(--grey-text); }
+.sistema dd { margin: 0; display: flex; flex-wrap: wrap; gap: .3em 1.1em; }
+.sistema__color {
+  display: inline-flex; align-items: center; gap: .45em;
+  padding: 0; border: 0; background: none;
+  font: inherit; color: var(--ink); cursor: copy;
+  transition: color .2s;
+}
+.sistema__color i {
+  width: .85em; height: .85em; border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18);   /* así el blanco también se ve */
+  transition: transform .25s cubic-bezier(.3, 1.8, .5, 1);
+}
+.sistema__color:hover { color: var(--grey-text); }
+.sistema__color:hover i { transform: scale(1.35); }
+.sistema__color.is-copiado { color: var(--grey-text); }
+
+/* ---------- pie de cada proyecto ---------- */
 .pie {
   margin: calc(200 * var(--u)) auto 0;
   padding: 0 calc(80 * var(--u)) calc(40 * var(--u));
@@ -1512,24 +1572,26 @@ figure.is-missing::after {
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
-.pie__ir { display: flex; flex-direction: column; gap: 10px; color: var(--ink); text-decoration: none; }
+.pie__ir { display: flex; flex-direction: column; gap: 6px; color: var(--ink); text-decoration: none; }
 .pie__ir--next { align-items: flex-end; text-align: right; }
-.pie__label { font-size: var(--t-etiqueta); text-transform: uppercase; letter-spacing: .3em; color: var(--grey-text); transition: letter-spacing .4s, color .2s; }
-.pie__nombre { font-family: var(--gopher); font-size: var(--t-grande); line-height: 1; letter-spacing: -0.03em; }
-.pie__ir:hover .pie__label { color: var(--ink); letter-spacing: .4em; }
+.pie__label { font-size: var(--f-texto); color: var(--grey-text); transition: color .2s; }
+.fam-juego__titulo { text-transform: lowercase; font-weight: 500; letter-spacing: -0.01em; }
+.pie__nombre { font-family: var(--sans); font-weight: 500; font-size: var(--f-titulo); line-height: 1.1; letter-spacing: -0.01em; }
+.pie__ir:hover .pie__label { color: var(--ink); }
 .pie__firma {
   display: flex; justify-content: space-between; gap: 24px;
   margin: calc(22 * var(--u)) 0 0;
-  font-size: var(--t-etiqueta); text-transform: uppercase; letter-spacing: .3em;
+  font-size: var(--f-texto); color: var(--grey-text);
 }
-.pie__firma a { color: var(--ink); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.pie__firma a { color: var(--ink); border-bottom: 1px solid currentColor; padding-bottom: 1px; }
 
+@media (max-width: 900px) {
+  .project__head { grid-template-columns: 1fr; padding: 0 24px; }
+  .project__head > *, .project__head .project__title, .project__head .kicker, .project__head .project__desc { grid-column: 1; grid-row: auto; }
+  .project__head .kicker { margin-bottom: 28px; }
+}
 @media (max-width: 640px) {
-  .kicker { gap: .9em; }
-  .kicker span + span::before { margin-right: .9em; }
+  :root { --t-cuerpo: 15px; }
   .pie { padding: 0 20px 28px; margin-top: 90px; }
   .pie__nav { padding: 22px 0; }
 }
-
-/* en celular el texto se mantiene a 15px para leerse cómodo */
-@media (max-width: 640px) { :root { --t-cuerpo: 15px; } }
