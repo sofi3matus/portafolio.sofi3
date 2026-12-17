@@ -613,12 +613,12 @@
 
   /* ---------- 4j. OBJETOS FLOTANDO: piezas que flotan alrededor de algo y se pueden arrastrar ---------- */
   // ancla = junto a qué cosa flotan; piezas = [archivo, izquierda en %, arriba en %, giro, ancho]
-  const flotar = (ancla, carpeta, piezas) => {
+  const flotar = (ancla, carpeta, piezas, despues = false) => {
     const capa = document.createElement("div");
     capa.className = "flotan";
     capa.setAttribute("aria-hidden", "true");
     ancla.parentElement.style.position = "relative";
-    ancla.parentElement.insertBefore(capa, ancla);
+    ancla.parentElement.insertBefore(capa, despues ? ancla.nextSibling : ancla);   // en celular van en una franja: antes o después del ancla
     const ubicar = () => { capa.style.top = ancla.offsetTop + "px"; capa.style.height = ancla.offsetHeight + "px"; };
     piezas.forEach(([archivo, x, y, giro, ancho], i) => {
       const f = document.createElement("div");
@@ -626,6 +626,7 @@
       f.style.left = x + "%";
       f.style.top = y + "%";
       if (ancho) f.style.width = `calc(${ancho} * var(--u))`;
+      f.style.setProperty("--ancho", ancho || 78);   // en celular el tamaño sale de acá
       f.style.setProperty("--rot", giro + "deg");
       f.style.setProperty("--d", (-i * 0.7) + "s");
       f.innerHTML = `<img src="${carpeta}/${archivo}.png" alt="" draggable="false">`;
@@ -661,7 +662,7 @@
     // en los espacios libres de la ficha: bajo el nombre y en los márgenes
     ["jengibre-2", 18, 62, -10, 90], ["sticker-1", 31, 70, 0, 50], ["jengibre-8", 5, 70, 12, 76],
     ["jengibre-4", 88, 32, 6, 78], ["sticker-3", 86, 80, 0, 50], ["jengibre-6", 93, 62, -8, 68],
-  ]);
+  ], true);
 
   // colores de la ficha: al hacer clic en un color se copia su código, y dice "copiado" un ratito
   document.querySelectorAll(".sistema__color").forEach((b) => {

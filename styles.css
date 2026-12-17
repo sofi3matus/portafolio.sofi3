@@ -1170,9 +1170,9 @@ figure.is-missing::after {
 .flota:hover { scale: 1.12; filter: drop-shadow(5px 9px 6px rgba(0, 0, 0, .22)); }
 .flota.is-agarrada { cursor: grabbing; animation-play-state: paused; scale: 1.15; }
 @keyframes flota { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-@media (max-width: 640px) { .flotan { display: none; } .ventana { max-width: 92vw; } .ventana img { max-height: 70vh; } }
+@media (max-width: 640px) { .ventana { max-width: 92vw; } .ventana img { max-height: 70vh; } }
 /* en ewu, desde tablet hacia abajo el texto ocupa todo el ancho y no queda espacio a los lados para los jengibres */
-@media (max-width: 1024px) { .ewu .flotan { display: none; } }
+
 @media (prefers-reduced-motion: reduce) { .flota { animation: none; } }
 
 
@@ -1756,3 +1756,36 @@ figure.is-missing::after {
 @keyframes tachas-gira { from { rotate: 0deg; } to { rotate: 72deg; } }
 .hablemos.is-estrella .tachas img { z-index: 4; }
 .hablemos.is-estrella .hablemos__t, .hablemos.is-estrella .hablemos__botones { opacity: .25; transition: opacity .4s; }   /* el texto se apaga: que se lea la estrella */
+
+/* elementos flotando en celular (y en ewu también en tablet): una franja con las piezas,
+   entre el texto y las imágenes, flotando igual pero sin taparle nada a nadie */
+@media (max-width: 1024px) {
+  .ewu .flotan {
+    position: relative;
+    top: auto !important; height: auto !important;
+    display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: center;
+    gap: 10px 6px;
+    padding: 22px 14px 26px;
+  }
+  .ewu .flotan .flota {
+    position: relative;
+    left: auto !important; top: auto !important;
+    width: calc(var(--ancho) * .75px) !important;
+    touch-action: auto;                     /* se puede seguir scrolleando encima */
+  }
+}
+@media (max-width: 640px) {
+  .fam .flotan {
+    position: relative;
+    top: auto !important; height: auto !important;
+    display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: center;
+    gap: 10px 6px;
+    padding: 22px 14px 26px;
+  }
+  .fam .flotan .flota {
+    position: relative;
+    left: auto !important; top: auto !important;
+    width: calc(var(--ancho) * .52px) !important;
+    touch-action: auto;
+  }
+}
