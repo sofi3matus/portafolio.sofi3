@@ -10,7 +10,6 @@
 @font-face { font-family: "Blink";       src: url("fonts/BlinkMacSystemFont.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "JRUG Punk";   src: url("fonts/JRUG%20PUNK.ttf") format("truetype");        font-display: swap; }
 @font-face { font-family: "Poti";        src: url("fonts/poti.ttf") format("truetype");               font-display: swap; }
-@font-face { font-family: "Mieszkanie";  src: url("fonts/mieszkanie9.otf") format("opentype");        font-display: swap; }
 @font-face { font-family: "Proggy";      src: url("fonts/ProggyClean.ttf") format("truetype");        font-display: swap; }
 
 :root {
@@ -22,7 +21,6 @@
   --sans: "Blink", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --punk: "JRUG Punk", "Blink", sans-serif;     /* títulos de proyecto + "escucha mientras…" */
   --poti: "Poti", cursive;                      /* logo sof.me + "hablemos :)" */
-  --mies: "Mieszkanie", cursive;                /* franjas animadas de cada proyecto */
 
   /* 1 px de Figma */
   --u: calc(min(100vw, 1728px) / 1728);
@@ -978,7 +976,7 @@ figure.is-missing::after {
 
 /* --- ¿lo ves?: papel vegetal prepicado --- */
 .cx-loves { position: relative; margin: calc(190 * var(--u)) auto 0; width: calc(820 * var(--u)); text-align: center; }
-.cx-loves__hint { margin: 0 0 calc(22 * var(--u)); font-family: var(--mies); font-size: max(16px, calc(26 * var(--u))); rotate: -2deg; }
+.cx-loves__hint { margin: 0 0 calc(22 * var(--u)); font-size: var(--f-texto); color: var(--grey-text); }   /* misma letra que el resto (antes iba en Mieszkanie 9) */
 .cx-vegetal {
   position: relative;
   padding: calc(46 * var(--u)) calc(40 * var(--u)) 0;
@@ -1789,3 +1787,9 @@ figure.is-missing::after {
     touch-action: auto;
   }
 }
+
+/* between ends: la playlist original del sitio, con el título igual que allá (Proggy, en mayúsculas) */
+.be__lista { width: calc(900 * var(--u)); margin: calc(100 * var(--u)) auto 0; }
+.be__lista-t { margin: 0 0 14px; font-family: var(--proggy, "Proggy", monospace); font-weight: normal; font-size: max(24px, calc(38 * var(--u))); text-transform: uppercase; letter-spacing: 0; }
+.be__lista iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+@media (max-width: 900px) { .be__lista { width: auto; margin: 56px 16px 0; } }
