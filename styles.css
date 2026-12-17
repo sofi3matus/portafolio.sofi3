@@ -1070,7 +1070,7 @@ figure.is-missing::after {
 .cx-proceso { height: calc(780 * var(--u)); margin-bottom: calc(160 * var(--u)); }
 .cx-calle figure, .cx-proceso figure { position: absolute; margin: 0; }
 .cx-calle img, .cx-calle video, .cx-proceso img { display: block; width: 100%; height: auto; }
-.cx-calle figcaption, .cx-proceso figcaption { margin-top: 10px; font-size: max(10px, calc(13 * var(--u))); text-transform: uppercase; letter-spacing: .24em; color: var(--grey-text); }
+.cx-calle figcaption, .cx-proceso figcaption, .fam__fotos figcaption { margin-top: 10px; font-size: max(10px, calc(13 * var(--u))); text-transform: uppercase; letter-spacing: .24em; color: var(--grey-text); }
 .cx-calle__puerta  { left: 0;                       top: 0;                       width: calc(400 * var(--u)); }
 .cx-calle__pasan   { left: calc(470 * var(--u));    top: calc(110 * var(--u));    width: calc(830 * var(--u)); }
 .cx-calle__pegando { left: calc(250 * var(--u));    top: calc(640 * var(--u));    width: calc(290 * var(--u)); }
@@ -1114,7 +1114,7 @@ figure.is-missing::after {
 .insp-obj--3 { left: calc(780 * var(--u));  top: calc(40 * var(--u));  width: calc(250 * var(--u)); }
 .insp-obj--4 { left: calc(1030 * var(--u)); top: calc(300 * var(--u)); width: calc(260 * var(--u)); --rot: -2deg; }
 .insp-obj--5 { left: calc(70 * var(--u));   top: calc(360 * var(--u)); width: calc(210 * var(--u)); }
-.insp-obj--6 { left: calc(350 * var(--u));  top: calc(400 * var(--u)); width: calc(290 * var(--u)); --rot: 2deg; }
+.insp-obj--6 { left: calc(390 * var(--u));  top: calc(370 * var(--u)); width: calc(200 * var(--u)); --rot: -4deg; }
 .insp-obj--7 { left: calc(700 * var(--u));  top: calc(430 * var(--u)); width: calc(290 * var(--u)); --rot: -1deg; }
 .insp-obj--8 { left: calc(1080 * var(--u)); top: calc(-10 * var(--u)); width: calc(195 * var(--u)); --rot: 3deg; }
 
