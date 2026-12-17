@@ -1135,6 +1135,42 @@ figure.is-missing::after {
 .insp__lista li.is-activo { color: var(--ink); border-bottom-color: var(--sel); }
 
 /* =========================================================
+   AVISO — como un anuncio raro: castillo braille en ruinas que se arma; lleva a sobre mí
+   ========================================================= */
+.aviso {
+  position: absolute;
+  left: calc(1000 * var(--u));
+  top: calc(140 * var(--u));
+  z-index: 3;
+  display: block;
+  width: calc(250 * var(--u));
+  padding: calc(8 * var(--u)) calc(12 * var(--u)) calc(10 * var(--u));
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  rotate: 3deg;
+  font-family: "Proggy", monospace;
+  text-decoration: none;
+  transition: rotate .4s cubic-bezier(.3, 1.8, .5, 1), box-shadow .2s, translate .2s;
+}
+.aviso:hover { rotate: 0deg; translate: -2px -2px; box-shadow: 6px 6px 0 var(--ink); }
+.aviso__tag { display: flex; justify-content: space-between; font-size: max(10px, calc(14 * var(--u))); letter-spacing: .12em; text-transform: uppercase; color: var(--grey-text); }
+.aviso__arte {
+  margin: calc(10 * var(--u)) 0 calc(8 * var(--u));
+  font-family: var(--sans);
+  font-size: max(7px, calc(13.5 * var(--u)));
+  line-height: 1.1;
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--ink);
+}
+.aviso__pie { display: block; font-size: max(12px, calc(19 * var(--u))); letter-spacing: .06em; }
+.aviso__cursor { animation: aviso-cursor 1s steps(1, end) infinite; }
+@keyframes aviso-cursor { 50% { opacity: 0; } }
+@media (max-width: 900px) { .aviso { display: none; } }
+
+/* =========================================================
    ¿HABLEMOS? — ventanita simple; la espada del cursor cae y se clava en el borde
    ========================================================= */
 .hablemos {
@@ -1154,7 +1190,7 @@ figure.is-missing::after {
   background: var(--bg);
   border: 1px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
-  animation: hablemos-titila .5s steps(1, end) backwards, hablemos-pop .45s cubic-bezier(.3, 1.8, .5, 1) backwards, hablemos-golpe .3s .78s ease-out;
+  animation: hablemos-titila .5s steps(1, end) backwards, hablemos-pop .45s cubic-bezier(.3, 1.8, .5, 1) backwards, hablemos-golpe 1.1s .38s linear;
 }
 /* se enciende como una luz que parpadea */
 @keyframes hablemos-titila {
@@ -1167,12 +1203,16 @@ figure.is-missing::after {
   100% { opacity: 1; }
 }
 @keyframes hablemos-pop { from { transform: scale(.82) rotate(-2deg); } }
-/* cuando la espada se clava, la ventana se sacude apenas */
+/* la espada toca tres veces (toc, toc, toc): la ventana se sacude con cada golpe */
 @keyframes hablemos-golpe {
-  0%   { transform: translateY(0); }
-  35%  { transform: translateY(5px) rotate(.6deg); }
-  70%  { transform: translateY(-1px) rotate(-.3deg); }
-  100% { transform: none; }
+  0%, 28%  { transform: none; }
+  32%      { transform: translateY(4px) rotate(.5deg); }
+  38%, 56% { transform: none; }
+  60%      { transform: translateY(4px) rotate(-.5deg); }
+  66%, 84% { transform: none; }
+  89%      { transform: translateY(6px) rotate(.7deg); }
+  95%      { transform: translateY(-1px); }
+  100%     { transform: none; }
 }
 .hablemos__barra {
   display: flex; justify-content: space-between; align-items: center;
@@ -1208,12 +1248,40 @@ figure.is-missing::after {
   transform-origin: 50% 100%;
   filter: contrast(1.15) drop-shadow(4px 8px 6px rgba(0, 0, 0, .3));
   pointer-events: none;
-  animation: hablemos-clava .42s .38s cubic-bezier(.55, 0, .85, .3) backwards;
+  animation: hablemos-clava 1.1s .38s linear backwards;
 }
+/* sello de lacre con mi ⭒ sobre el botón "sí" */
+.hablemos__btn { position: relative; padding-left: 26px; }
+.sello {
+  position: absolute;
+  left: -20px; top: 50%;
+  width: 38px; height: 38px;
+  translate: 0 -50%;
+  rotate: -14deg;
+  filter: drop-shadow(1px 2px 1.5px rgba(0, 0, 0, .35));
+  pointer-events: none;
+  animation: sello-cae .35s 1.45s cubic-bezier(.3, 1.8, .5, 1) backwards;
+}
+@keyframes sello-cae { from { transform: scale(1.8); opacity: 0; } }
+.sello__mitad { position: absolute; inset: 0; transition: transform .45s cubic-bezier(.2, .7, .3, 1), opacity .45s; }
+.sello__mitad svg { display: block; width: 100%; height: 100%; }
+/* grieta irregular por el medio */
+.sello__mitad--i { clip-path: polygon(0 0, 52% 0, 46% 20%, 56% 38%, 44% 58%, 54% 78%, 47% 100%, 0 100%); }
+.sello__mitad--d { clip-path: polygon(52% 0, 100% 0, 100% 100%, 47% 100%, 54% 78%, 44% 58%, 56% 38%, 46% 20%); }
+.hablemos__btn:hover .sello { animation: sello-tiembla .4s ease-in-out infinite; }
+@keyframes sello-tiembla { 0%, 100% { rotate: -14deg; } 50% { rotate: -8deg; } }
+.sello.is-roto .sello__mitad--i { transform: translate(-9px, 16px) rotate(-28deg); opacity: 0; }
+.sello.is-roto .sello__mitad--d { transform: translate(9px, 20px) rotate(24deg); opacity: 0; }
+
+/* cae, se clava, sale un poco y vuelve a clavarse: tres golpes */
 @keyframes hablemos-clava {
-  from { transform: translateY(-140px) rotate(-25deg); opacity: 0; }
-  60%  { opacity: 1; }
-  to   { transform: none; }
+  0%   { transform: translateY(-140px) rotate(-25deg); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, .85, .3); }
+  15%  { opacity: 1; }
+  28%  { transform: none; animation-timing-function: ease-out; }
+  40%  { transform: translateY(-28px) rotate(-5deg); animation-timing-function: cubic-bezier(.55, 0, .85, .3); }
+  56%  { transform: none; animation-timing-function: ease-out; }
+  68%  { transform: translateY(-28px) rotate(4deg); animation-timing-function: cubic-bezier(.55, 0, .85, .3); }
+  84%, 100% { transform: none; }
 }
 /* al cerrar: la espada sale y la ventana se va */
 .hablemos.is-cerrando .hablemos__espada { animation: hablemos-sale-espada .35s ease-in forwards; }
