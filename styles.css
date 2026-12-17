@@ -1595,3 +1595,23 @@ figure.is-missing::after {
   .pie { padding: 0 20px 28px; margin-top: 90px; }
   .pie__nav { padding: 22px 0; }
 }
+
+/* =========================================================
+   MAYÚSCULAS Y MINÚSCULAS: una sola regla para todo el sitio
+   - nombres, datos, etiquetas, botones, menú y leyendas: todo en minúscula
+     (igual que sof.me, "ewu ginger", "mi rol")
+   - párrafos: como se escriben, con mayúscula al inicio y en nombres propios
+   - códigos: el hex en minúscula; el pantone como se escribe oficialmente (1505 U)
+   - también los dos textos en JRUG Punk (escucha… y cosas que me inspiran)
+   ========================================================= */
+.topbar__nav, .contacto, .hero__meta, .be__btn,
+.project__ficha, .project__rol-label,
+.fam-juego__kicker, .fam-juego__paso, .fam-juego__figuras button,
+.cx-pista, .cx-pista__txt, .cx-loves__cuenta, .cx-proceso__notas .project__tipo,
+.cx-calle figcaption, .cx-proceso figcaption, .fam__fotos figcaption,
+.insp__hint {
+  text-transform: lowercase;
+  letter-spacing: .02em;   /* el espaciado ancho es para mayúsculas; en minúscula se ve suelto */
+}
+.hero__list a:hover .hero__meta { letter-spacing: .02em; }
+.listen, .insp__titulo { text-transform: lowercase; }
