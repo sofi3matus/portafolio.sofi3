@@ -664,6 +664,15 @@
     ["jengibre-4", 88, 32, 6, 78], ["sticker-3", 86, 80, 0, 50], ["jengibre-6", 93, 62, -8, 68],
   ], true);
 
+  // between ends: el sitio en vivo se achica para calzar en su espacio
+  const vivo = document.querySelector(".be__vivo");
+  if (vivo) {
+    const pantalla = vivo.querySelector(".be__vivo-pantalla");
+    const escalar = () => vivo.style.setProperty("--escala", pantalla.clientWidth / 390);
+    escalar();
+    window.addEventListener("resize", escalar);
+  }
+
   // colores de la ficha: al hacer clic en un color se copia su código, y dice "copiado" un ratito
   document.querySelectorAll(".sistema__color").forEach((b) => {
     const original = b.innerHTML;

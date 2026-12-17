@@ -1793,3 +1793,26 @@ figure.is-missing::after {
 .be__lista-t { margin: 0 0 14px; font-family: var(--proggy, "Proggy", monospace); font-weight: normal; font-size: max(24px, calc(38 * var(--u))); text-transform: uppercase; letter-spacing: 0; }
 .be__lista iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
 @media (max-width: 900px) { .be__lista { width: auto; margin: 56px 16px 0; } }
+
+/* between ends: ventanita con el sitio de verdad, interactivo ahí mismo; desde la barra se abre aparte */
+.be__vivo {
+  position: relative; display: block; align-self: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);         /* igual que la ventanita sof.me.exe */
+}
+.be__vivo-barra {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink); text-decoration: none;
+  font-size: max(11px, calc(13 * var(--u))); letter-spacing: .02em;
+  transition: background .2s, color .2s;
+}
+.be__vivo-barra:hover { background: var(--ink); color: var(--bg); }
+.be__vivo-pantalla { position: relative; display: block; aspect-ratio: 390 / 740; overflow: hidden; }
+.be__vivo-pantalla iframe {
+  position: absolute; left: 0; top: 0;
+  width: 390px; height: 740px; border: 0;
+  transform-origin: 0 0; transform: scale(var(--escala, 1));
+}
