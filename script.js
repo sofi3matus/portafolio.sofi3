@@ -467,7 +467,7 @@
       cont.innerHTML = "";
       pts.forEach(([x, y], i) => {
         const img = document.createElement("img");
-        img.src = "img/tacha.jpg"; img.alt = "";
+        img.src = "img/tacha.png"; img.alt = "";
         img.style.left = x + "px"; img.style.top = y + "px";
         img.style.animationDelay = (1.45 + i * 0.11) + "s";
         cont.appendChild(img);

@@ -1722,7 +1722,7 @@ figure.is-missing::after {
 
 /* ¿hablemos?: en vez del sello rojo, una tacha plateada (se parte igual al hacer clic) */
 .sello { width: 34px; height: 34px; left: -18px; rotate: 0deg; filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, .35)); }
-.sello__mitad img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; scale: 1.04; }
+.sello__mitad img { display: block; width: 100%; height: 100%; }   /* tacha.png ya viene recortada redonda */
 @keyframes sello-tiembla { 0%, 100% { rotate: 0deg; } 50% { rotate: 10deg; } }
 
 /* tachas de marroquinería: una fila por todo el borde de la ventana, clavadas una tras otra (las pone script.js) */
@@ -1730,7 +1730,7 @@ figure.is-missing::after {
   position: absolute; z-index: 3;
   width: 14px; height: 14px;
   translate: -50% -50%;                     /* centradas sobre la línea del borde, como remaches */
-  border-radius: 50%; object-fit: cover;
+  border-radius: 50%;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, .45), 1px 2px 2px rgba(0, 0, 0, .45);   /* se marcan: el hundido en el cuero y la sombra */
   pointer-events: none;
   animation: tacha-clava .26s cubic-bezier(.5, 0, .7, .4) backwards;
@@ -1741,7 +1741,7 @@ figure.is-missing::after {
   75%  { transform: scale(.8); }
   100% { transform: none; }
 }
-.sello__mitad img { box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); }
+.sello { filter: drop-shadow(0 0 .6px rgba(0, 0, 0, .7)) drop-shadow(1px 2px 2px rgba(0, 0, 0, .4)); }   /* el borde y la sombra siguen el círculo, también cuando se parte */
 @media (prefers-reduced-motion: reduce) { .tachas img { animation: none; } }
 
 /* sof.me de metal fundido: el filtro "cromado" está en cada página (svg arriba del body) */
