@@ -675,19 +675,6 @@
     ["jengibre-4", 88, 32, 6, 78], ["sticker-3", 86, 80, 0, 50], ["jengibre-6", 93, 62, -8, 68],
   ], true);
 
-  // en celular no hay cursor (la espada es para el mouse): cada toque clava una tachita donde tocaste y se desvanece
-  if (!reduceMotion) {
-    document.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "touch") return;
-      const t = document.createElement("img");
-      t.className = "toque-tacha";
-      t.src = "img/tacha.png"; t.alt = "";
-      t.style.left = e.clientX + "px"; t.style.top = e.clientY + "px";
-      document.body.appendChild(t);
-      setTimeout(() => t.remove(), 1000);
-    }, { passive: true });
-  }
-
   // tachas chiquitas en el pie de cada proyecto: remachan las puntas de las líneas y se clavan al llegar ahí
   document.querySelectorAll(".pie__nav").forEach((nav) => {
     const capa = document.createElement("span");
