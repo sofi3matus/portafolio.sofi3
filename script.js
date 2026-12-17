@@ -24,8 +24,8 @@
   });
 
   /* ---------- 1. CURSOR ESPADA ---------- */
-  // Inspirada en el cursor de Radelica: una imagen que gira según la dirección del
-  // movimiento, con peso. Encima: brillo metálico en los links y estela braille.
+  // Mi espada de plata como cursor: chica y quieta, apunta como flecha.
+  // Sólo se inclina un poco al moverse, brilla en los links y da un golpecito al hacer clic.
   const sword = document.querySelector(".sword");
 
   if (sword && finePointer) {
@@ -42,28 +42,14 @@
     blade.append(img, shine);
 
     const BASE = 135;                  // punta arriba-izquierda, empuñadura abajo-derecha
-    const TRAIL = "⠁⠂⠄⡀⠈⠐⠠⢀";
     let mx = -100, my = -100;          // mouse
     let x = mx, y = my;                // espada (va un poquito detrás: tiene peso)
     let tilt = 0, tiltVel = 0, swing = 0, scale = 1;
-    let hovering = false, lastTrail = 0, trailCount = 0;
+    let hovering = false;
 
     window.addEventListener("pointermove", (e) => {
       mx = e.clientX; my = e.clientY;
       sword.style.opacity = "";
-      const now = performance.now();
-      const speed = Math.hypot(e.movementX, e.movementY);
-      if (!reduceMotion && speed > 6 && now - lastTrail > 38 && trailCount < 16) {
-        lastTrail = now;
-        const t = document.createElement("span");
-        t.className = "sword-trail";
-        t.textContent = TRAIL[(Math.random() * TRAIL.length) | 0];
-        t.style.left = mx + (Math.random() * 8 - 4) + "px";
-        t.style.top = my + (Math.random() * 8 - 4) + "px";
-        document.body.appendChild(t);
-        trailCount++;
-        t.addEventListener("animationend", () => { t.remove(); trailCount--; });
-      }
     });
     document.addEventListener("pointerleave", () => { sword.style.opacity = "0"; });
     document.addEventListener("pointerover", (e) => {
@@ -71,8 +57,7 @@
       sword.classList.toggle("is-hover", hovering);
     });
     window.addEventListener("pointerdown", (e) => {
-      swing = -60;                                   // ¡tajo!
-      if (!reduceMotion) sparkle(e.clientX, e.clientY, 7);
+      swing = -22;                                   // un golpecito seco, nada más
     });
 
     let lastX = x;
@@ -82,12 +67,12 @@
       y += (my - y) * 0.55;
       const dx = x - lastX; lastX = x;
       // se inclina hacia donde vas, como un péndulo con resorte
-      const target = Math.max(-38, Math.min(38, dx * 1.8)) + (hovering ? -14 : 0);
+      const target = Math.max(-18, Math.min(18, dx * 1.2)) + (hovering ? -10 : 0);
       tiltVel += (target - tilt) * 0.1;
       tiltVel *= 0.8;
       tilt += tiltVel;
       swing *= 0.84;
-      scale += ((hovering ? 1.18 : 1) - scale) * 0.2;
+      scale += ((hovering ? 1.08 : 1) - scale) * 0.2;
       sword.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       blade.style.transform = `rotate(${BASE + tilt + swing}deg) scale(${scale})`;
       requestAnimationFrame(tick);
@@ -473,11 +458,16 @@
   }
 
   /* ---------- 4f. ¿HABLEMOS?: ventanita que aparece una vez por visita en el home ---------- */
+  // No sale al entrar: sale cuando la persona vuelve al inicio después de ver al menos un proyecto.
+  const KEY_P = "sofme-vio-proyecto";
+  if (/(ewu|between-ends|familiario|crisis)\.html$/.test(location.pathname)) {
+    try { sessionStorage.setItem(KEY_P, "1"); } catch (e) {}
+  }
   const ventanaH = document.querySelector(".hablemos");
   if (ventanaH) {
     const KEY_H = "sofme-hablemos";
-    let vista = false;
-    try { vista = sessionStorage.getItem(KEY_H) === "1"; } catch (e) {}
+    let vista = false, vioProyecto = false;
+    try { vista = sessionStorage.getItem(KEY_H) === "1"; vioProyecto = sessionStorage.getItem(KEY_P) === "1"; } catch (e) {}
     const marcar = () => { try { sessionStorage.setItem(KEY_H, "1"); } catch (e) {} };
     const cerrar = () => {
       marcar();
@@ -485,9 +475,18 @@
       ventanaH.classList.add("is-cerrando");
       setTimeout(() => { ventanaH.hidden = true; ventanaH.classList.remove("is-cerrando"); }, 650);
     };
-    if (!vista) setTimeout(() => { ventanaH.hidden = false; }, 1200);
+    if (!vista && vioProyecto) setTimeout(() => { ventanaH.hidden = false; }, 900);
     ventanaH.querySelector(".hablemos__x").addEventListener("click", cerrar);
     ventanaH.querySelectorAll('a[href^="mailto"]').forEach((a) => a.addEventListener("click", marcar));
+    // "sí": primero se rompe el sello de lacre y después se abre el correo
+    const btnSi = ventanaH.querySelector(".hablemos__btn"), sello = ventanaH.querySelector(".sello");
+    if (btnSi && sello && !reduceMotion) {
+      btnSi.addEventListener("click", (e) => {
+        e.preventDefault();
+        sello.classList.add("is-roto");
+        setTimeout(() => { window.location.href = btnSi.href; }, 450);
+      });
+    }
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !ventanaH.hidden) cerrar(); });
     // se puede mover tomándola de la barra
     const barra = ventanaH.querySelector(".hablemos__barra");
@@ -505,6 +504,139 @@
       barra.addEventListener("pointerup", soltar);
     });
   }
+
+  /* ---------- 4g. CONTACTO: se deshace en braille y se rearma como "hola ⭒" ---------- */
+  const contacto = document.querySelector(".topbar__nav .contacto");
+  if (contacto && finePointer) {
+    const A = contacto.textContent, B = "HOLA ⭒";
+    const PUNTOS = "⠁⠂⠄⠈⠐⠠⡀⢀⠃⠘⠆⠰⠉⠒⠤⣀⠿⣿";
+    contacto.style.display = "inline-block"; contacto.style.whiteSpace = "nowrap";
+    contacto.style.minWidth = contacto.getBoundingClientRect().width + "px";   // que el menú no salte
+    let rafC = 0;
+    const armar = (destino) => {
+      cancelAnimationFrame(rafC);
+      if (reduceMotion) { contacto.textContent = destino; return; }
+      const n = Math.max(A.length, destino.length), t0 = performance.now(), DUR = 420;
+      const cuando = Array.from({ length: n }, (_, i) => (i / n) * DUR * 0.6 + Math.random() * 90);
+      const paso = (now) => {
+        const t = now - t0;
+        let out = "", listo = true;
+        for (let i = 0; i < n; i++) {
+          if (t >= cuando[i] + 110) out += destino[i] || "";
+          else { out += PUNTOS[(Math.random() * PUNTOS.length) | 0]; listo = false; }
+        }
+        contacto.textContent = out;
+        if (!listo) rafC = requestAnimationFrame(paso);
+      };
+      rafC = requestAnimationFrame(paso);
+    };
+    contacto.addEventListener("pointerenter", () => armar(B));
+    contacto.addEventListener("pointerleave", () => armar(A));
+  }
+
+  /* ---------- 4h. ESCUDO: al hacer clic la espada se vuelve a clavar ---------- */
+  const escudo = document.querySelector(".aviso");
+  if (escudo) {
+    escudo.addEventListener("click", () => {
+      escudo.classList.remove("is-choque");
+      void escudo.offsetWidth;             // truco para que la animación parta de nuevo
+      escudo.classList.add("is-choque");
+    });
+    escudo.addEventListener("animationend", () => escudo.classList.remove("is-choque"));
+  }
+
+  /* ---------- 4i. VENTANAS: clic en una imagen = se abre grande en una ventanita ---------- */
+  let abiertas = 0;
+  const abrir = (img) => {
+    const nombre = img.getAttribute("src").split("/").pop().split("?")[0];   // "familiario-jugando.jpg"
+    const v = document.createElement("div");
+    v.className = "ventana";
+    v.setAttribute("role", "dialog");
+    v.innerHTML = `<div class="ventana__barra"><span></span><button type="button" class="ventana__x" aria-label="Cerrar">✕</button></div><img alt="">`;
+    v.querySelector("span").textContent = nombre;
+    v.querySelector("img").src = img.currentSrc || img.src;
+    v.querySelector("img").alt = img.alt;
+    document.body.appendChild(v);
+    // cada ventana nueva se abre un poco más abajo y a la derecha, como en un computador viejo
+    const r = v.getBoundingClientRect(), corrido = (abiertas % 5) * 26;
+    v.style.left = Math.max(10, Math.min(innerWidth - r.width - 10, (innerWidth - r.width) / 2 + corrido)) + "px";   // nunca se sale de la pantalla
+    v.style.top = Math.max(10, Math.min(innerHeight - r.height - 10, (innerHeight - r.height) / 2 + corrido)) + "px";
+    abiertas++;
+    v.querySelector(".ventana__x").addEventListener("click", () => { v.remove(); abiertas--; });
+    v.addEventListener("pointerdown", () => { v.style.zIndex = 80 + abiertas + Date.now() % 1000; });
+    // mover tomándola de la barra (igual que ¿hablemos?)
+    const barra = v.querySelector(".ventana__barra");
+    barra.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      const rr = v.getBoundingClientRect(), dx = e.clientX - rr.left, dy = e.clientY - rr.top;
+      barra.setPointerCapture(e.pointerId);
+      const mover = (ev) => { v.style.left = (ev.clientX - dx) + "px"; v.style.top = Math.max(0, ev.clientY - dy) + "px"; };
+      const soltar = () => { barra.removeEventListener("pointermove", mover); barra.removeEventListener("pointerup", soltar); };
+      barra.addEventListener("pointermove", mover);
+      barra.addEventListener("pointerup", soltar);
+    });
+  };
+  document.querySelectorAll(".fam__panel img, .fam__fotos img, .ewu__row img, .ewu__grid img").forEach((img) => {
+    img.classList.add("se-abre");
+    img.addEventListener("click", () => abrir(img));
+  });
+  // Esc cierra la última ventana abierta
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const todas = document.querySelectorAll(".ventana");
+    if (todas.length) { todas[todas.length - 1].remove(); abiertas--; }
+  });
+
+  /* ---------- 4j. OBJETOS FLOTANDO: piezas que flotan alrededor de algo y se pueden arrastrar ---------- */
+  // ancla = junto a qué cosa flotan; piezas = [archivo, izquierda en %, arriba en %, giro, ancho]
+  const flotar = (ancla, carpeta, piezas) => {
+    const capa = document.createElement("div");
+    capa.className = "flotan";
+    capa.setAttribute("aria-hidden", "true");
+    ancla.parentElement.style.position = "relative";
+    ancla.parentElement.insertBefore(capa, ancla);
+    const ubicar = () => { capa.style.top = ancla.offsetTop + "px"; capa.style.height = ancla.offsetHeight + "px"; };
+    piezas.forEach(([archivo, x, y, giro, ancho], i) => {
+      const f = document.createElement("div");
+      f.className = "flota";
+      f.style.left = x + "%";
+      f.style.top = y + "%";
+      if (ancho) f.style.width = `calc(${ancho} * var(--u))`;
+      f.style.setProperty("--rot", giro + "deg");
+      f.style.setProperty("--d", (-i * 0.7) + "s");
+      f.innerHTML = `<img src="${carpeta}/${archivo}.png" alt="" draggable="false">`;
+      capa.appendChild(f);
+      // arrastrar (igual que en cosas que me inspiran)
+      f.addEventListener("pointerdown", (e) => {
+        const cr = capa.getBoundingClientRect(), fr = f.getBoundingClientRect();
+        const dx = e.clientX - fr.left, dy = e.clientY - fr.top;
+        f.setPointerCapture(e.pointerId);
+        f.classList.add("is-agarrada");
+        f.style.zIndex = 10 + Date.now() % 1000;
+        const mover = (ev) => { f.style.left = (ev.clientX - cr.left - dx) + "px"; f.style.top = (ev.clientY - cr.top - dy) + "px"; };
+        const soltar = () => { f.classList.remove("is-agarrada"); f.removeEventListener("pointermove", mover); f.removeEventListener("pointerup", soltar); };
+        f.addEventListener("pointermove", mover);
+        f.addEventListener("pointerup", soltar);
+      });
+    });
+    ubicar();
+    window.addEventListener("load", ubicar);
+    window.addEventListener("resize", ubicar);
+  };
+
+  // familiario: figuras del juego a los lados del tablero
+  const panel = document.querySelector(".fam__panel");
+  if (panel) flotar(panel, "img/figuras", [
+    ["mama-3", 9, 8, -8], ["papa-11", 20, 30, 6], ["mascota-5", 8, 55, -4], ["abuela-14", 18, 78, 9],
+    ["hijo-7", 80, 12, 7], ["persona-9", 88, 40, -10], ["abuelo-2", 78, 68, 4],
+  ]);
+
+  // ewu: jengibres y stickers a los lados del texto de arriba
+  const cabeza = document.querySelector(".ewu .project__head");
+  if (cabeza) flotar(cabeza, "img/ewu-piezas", [
+    ["jengibre-2", 11, 34, -10, 95], ["jengibre-5", 17, 8, 8, 70], ["sticker-1", 21, 62, 0, 52], ["jengibre-8", 4, 70, 12, 80],
+    ["jengibre-4", 80, 8, 6, 80], ["jengibre-6", 90, 30, -8, 72], ["sticker-3", 78, 55, 0, 52], ["jengibre-1", 88, 72, 10, 70],
+  ]);
 
   /* ---------- 5. PORTADAS QUE REBOTAN (between ends) ---------- */
   // Misma idea que en tu sitio: cada portada rebota en los bordes como el logo del DVD.

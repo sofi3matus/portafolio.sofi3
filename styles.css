@@ -77,8 +77,8 @@ html.has-sword .sword { opacity: 1; }
 /* la hoja: imagen + un brillo metálico que la recorre (enmascarado con la misma espada) */
 .sword__blade {
   position: absolute;
-  width: 32px;
-  left: -16px; bottom: 0;
+  width: 24px;
+  left: -12px; bottom: 0;
   transform-origin: 50% 100%;     /* la punta está abajo al centro de la imagen */
   transform: rotate(135deg);
 }
@@ -1135,40 +1135,130 @@ figure.is-missing::after {
 .insp__lista li.is-activo { color: var(--ink); border-bottom-color: var(--sel); }
 
 /* =========================================================
-   AVISO — como un anuncio raro: castillo braille en ruinas que se arma; lleva a sobre mí
+   VENTANAS Y OBJETOS FLOTANDO (ewu y familiario)
    ========================================================= */
-.aviso {
-  position: absolute;
-  left: calc(1000 * var(--u));
-  top: calc(140 * var(--u));
-  z-index: 3;
-  display: block;
-  width: calc(250 * var(--u));
-  padding: calc(8 * var(--u)) calc(12 * var(--u)) calc(10 * var(--u));
-  color: var(--ink);
+/* ventanas sof.me.exe: al hacer clic en una imagen de ewu o familiario se abre grande en una ventanita */
+.se-abre { cursor: zoom-in; }
+.ventana {
+  position: fixed;
+  z-index: 80;
+  max-width: min(72vw, 760px);
+  font-family: var(--sans);
+  font-size: max(12px, calc(15 * var(--u)));
   background: var(--bg);
   border: 1px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
-  rotate: 3deg;
-  font-family: "Proggy", monospace;
-  text-decoration: none;
-  transition: rotate .4s cubic-bezier(.3, 1.8, .5, 1), box-shadow .2s, translate .2s;
+  animation: hablemos-titila .5s steps(1, end) backwards, hablemos-pop .45s cubic-bezier(.3, 1.8, .5, 1) backwards;
 }
-.aviso:hover { rotate: 0deg; translate: -2px -2px; box-shadow: 6px 6px 0 var(--ink); }
-.aviso__tag { display: flex; justify-content: space-between; font-size: max(10px, calc(14 * var(--u))); letter-spacing: .12em; text-transform: uppercase; color: var(--grey-text); }
-.aviso__arte {
-  margin: calc(10 * var(--u)) 0 calc(8 * var(--u));
+.ventana__barra {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 5px 6px 5px 10px;
+  border-bottom: 1px solid var(--ink);
+  font-size: .78em; letter-spacing: .02em;
+  cursor: grab; user-select: none; touch-action: none;
+}
+.ventana__x { width: 20px; height: 18px; padding: 0; font: inherit; font-size: 11px; line-height: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--ink); cursor: pointer; }
+.ventana__x:hover { background: var(--ink); color: var(--bg); }
+.ventana img { display: block; max-width: 100%; max-height: 74vh; width: auto; height: auto; padding: 8px; }
+
+/* objetos flotando: jengibres de ewu y figuras de familiario que se pueden arrastrar */
+.flotan { position: absolute; left: 0; right: 0; pointer-events: none; z-index: 2; }
+.flota {
+  position: absolute;
+  width: calc(78 * var(--u));
+  rotate: var(--rot, 0deg);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, .18));
+  transition: scale .25s cubic-bezier(.3, 1.8, .5, 1), filter .2s;
+  animation: flota 5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.flota img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
+.flota:hover { scale: 1.12; filter: drop-shadow(5px 9px 6px rgba(0, 0, 0, .22)); }
+.flota.is-agarrada { cursor: grabbing; animation-play-state: paused; scale: 1.15; }
+@keyframes flota { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@media (max-width: 640px) { .flotan { display: none; } .ventana { max-width: 92vw; } .ventana img { max-height: 70vh; } }
+/* en ewu, desde tablet hacia abajo el texto ocupa todo el ancho y no queda espacio a los lados para los jengibres */
+@media (max-width: 1024px) { .ewu .flotan { display: none; } }
+@media (prefers-reduced-motion: reduce) { .flota { animation: none; } }
+
+/* =========================================================
+   ESCUDO — escudo braille con mi espada clavada.
+   Al pasar el mouse se prenden las estrellas; al hacer clic la espada se vuelve a clavar.
+   ========================================================= */
+.aviso {
+  position: absolute;
+  left: calc(990 * var(--u));
+  top: calc(210 * var(--u));
+  z-index: 3;
+  display: block;
+  width: fit-content;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  translate: -50% 0;
+  rotate: -3deg;
+  font-family: "Proggy", monospace;
+  text-align: center;
+  cursor: pointer;
+  transition: opacity .25s, rotate .4s cubic-bezier(.3, 1.8, .5, 1);
+}
+.aviso:hover { rotate: 0deg; }
+/* cuando miras un proyecto en la lista, el escudo se esconde y deja ver la vista previa */
+body:has(.hero__view.is-on) .aviso { opacity: 0; }
+.escudo__cuerpo { position: relative; display: block; width: fit-content; margin: calc(40 * var(--u)) auto 0; }
+.escudo__arte {
+  margin: 0;
   font-family: var(--sans);
-  font-size: max(7px, calc(13.5 * var(--u)));
+  font-size: max(9px, calc(17 * var(--u)));
   line-height: 1.1;
   letter-spacing: 0;
   white-space: pre;
-  color: var(--ink);
+  text-align: left;
 }
-.aviso__pie { display: block; font-size: max(12px, calc(19 * var(--u))); letter-spacing: .06em; }
-.aviso__cursor { animation: aviso-cursor 1s steps(1, end) infinite; }
-@keyframes aviso-cursor { 50% { opacity: 0; } }
+/* estrellas: apagadas; al pasar el mouse se prenden una por una (cada una espera un poco más) */
+.escudo__estrella {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  translate: -50% -50%;
+  font-family: var(--sans);
+  font-size: max(12px, calc(24 * var(--u)));
+  line-height: 1;
+  opacity: .15;
+  scale: .7;
+  transition: opacity .25s, scale .4s cubic-bezier(.3, 1.8, .5, 1);
+}
+.aviso:hover .escudo__estrella,
+.aviso:focus-visible .escudo__estrella {
+  opacity: 1;
+  scale: 1.15;
+  transition-delay: calc(var(--i) * .12s);
+}
+/* mi espada, clavada en el escudo: la punta entra hasta el centro */
+.escudo__espada {
+  position: absolute;
+  left: 46%;
+  bottom: 38%;
+  width: max(70px, calc(110 * var(--u)));
+  height: auto;
+  rotate: 18deg;
+  transform-origin: 50% 100%;
+  filter: contrast(1.15) drop-shadow(4px 8px 6px rgba(0, 0, 0, .3));
+  pointer-events: none;
+}
+/* al hacer clic: la espada sale un poco y se vuelve a clavar */
+.aviso.is-choque .escudo__espada { animation: escudo-clava .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes escudo-clava {
+  0%   { translate: 0 0; }
+  35%  { translate: 0 -16px; }
+  60%  { translate: 0 3px; }
+  100% { translate: 0 0; }
+}
 @media (max-width: 900px) { .aviso { display: none; } }
+@media (prefers-reduced-motion: reduce) { .aviso.is-choque .escudo__espada { animation: none; } }
 
 /* =========================================================
    ¿HABLEMOS? — ventanita simple; la espada del cursor cae y se clava en el borde
