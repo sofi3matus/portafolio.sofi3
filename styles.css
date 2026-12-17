@@ -365,10 +365,10 @@ figure.is-missing::after {
 .project__head { text-align: center; }
 .project__title {
   margin: 0;
-  font-family: var(--punk);
+  font-family: var(--sans);   /* Blink: el logo ya tiene su letra, el título no compite */
   font-weight: 400;
   font-size: max(26px, calc(44 * var(--u)));
-  letter-spacing: 0;
+  letter-spacing: -0.04em;
   line-height: 1;
   display: inline-block;
 }
@@ -692,10 +692,10 @@ figure.is-missing::after {
 .fam-juego__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .fam-juego__titulo {
   margin: 0;
-  font-family: var(--punk);
+  font-family: var(--sans);
   font-weight: 400;
   font-size: max(22px, calc(34 * var(--u)));
-  letter-spacing: 0;
+  letter-spacing: -0.04em;
 }
 .fam-juego__intro {
   max-width: max(280px, calc(560 * var(--u)));
@@ -1414,7 +1414,6 @@ figure.is-missing::after {
 
   .ewu__row { grid-template-columns: 1fr; margin-top: 32px; }
   .ewu__row figure { height: auto; }
-  .ewu__row img { height: auto; }   /* así la cédula cabe debajo */
   .ewu__grid { height: auto; display: flex; flex-direction: column; gap: 28px; margin-top: 28px; padding-bottom: 40px; }
   .ewu__col { display: flex; flex-direction: column; gap: 28px; }
   .ewu__grid figure { position: relative; left: auto; top: auto; width: auto; }
@@ -1466,21 +1465,22 @@ figure.is-missing::after {
 /* =========================================================
    SISTEMA DE CATÁLOGO (igual en los 4 proyectos)
    Un mismo sistema en los 4 proyectos, como catálogo de galería:
-   1. escala fija de 5 tamaños de letra
+   1. escala fija de tamaños de letra
    2. encabezado de catálogo: N.º — qué es — año
-   3. cédulas de galería en las imágenes
-   4. pie: proyecto anterior / siguiente y firma
+   3. pie: proyecto anterior / siguiente y firma
    ========================================================= */
 
-/* ---------- 1. los 5 tamaños (siempre los mismos, en todo el sitio) ---------- */
+/* ---------- 1. los tamaños (siempre los mismos, en todo el sitio) ---------- */
 :root {
-  --t-titulo:   max(26px, calc(44 * var(--u)));   /* nombre del proyecto (JRUG Punk) */
+  --t-titulo:   max(52px, calc(150 * var(--u)));  /* nombre del proyecto (Gopher, enorme) */
+  --gopher: "gopher", var(--sans);
   --t-grande:   max(20px, calc(32 * var(--u)));   /* títulos dentro de la página y el pie */
   --t-cuerpo:   max(13px, calc(20 * var(--u)));   /* textos */
-  --t-cedula:   max(12px, calc(16 * var(--u)));   /* cédulas de galería (Proggy) */
   --t-etiqueta: max(10px, calc(13 * var(--u)));   /* etiquetas en mayúscula espaciada */
 }
-.project__title { font-size: var(--t-titulo); }
+/* títulos de proyecto en Gopher, enormes: casi de borde a borde */
+.project__title { font-family: var(--gopher); font-size: var(--t-titulo); line-height: .95; letter-spacing: -0.045em; }
+.fam-juego__titulo { font-family: var(--gopher); letter-spacing: -0.03em; }
 .project__desc, .project__rol, .cx-texto, .cx-loves__relato, .fam__texto { font-size: var(--t-cuerpo); }
 .cx-texto__titulo { font-size: var(--t-grande); }
 /* todas las etiquetas iguales: mayúscula chica y espaciada */
@@ -1501,31 +1501,7 @@ figure.is-missing::after {
 .kicker span + span::before { content: "—"; margin-right: 1.6em; }
 .crisis .cx-conceptos { margin-top: calc(44 * var(--u)); }
 
-/* ---------- 3. cédulas de galería: una etiqueta blanca chica sobre cada imagen ---------- */
-/* :where() no pesa nada: si la imagen ya tiene su posición, se respeta */
-:where(.project figure) { position: relative; }
-figcaption.cedula,
-.cx-calle figcaption.cedula, .cx-proceso figcaption.cedula, .fam__fotos figcaption.cedula {
-  position: absolute;
-  left: 10px; bottom: 10px;
-  z-index: 2;
-  max-width: min(78%, 280px);
-  margin: 0;
-  padding: 6px 9px 7px;
-  font-family: "Proggy", monospace;
-  font-size: var(--t-cedula);
-  line-height: 1.15;
-  letter-spacing: 0;
-  text-transform: none;
-  text-align: left;
-  color: var(--ink);
-  background: var(--bg);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
-  pointer-events: none;
-}
-.cedula__obra { display: block; margin-bottom: 2px; text-transform: uppercase; letter-spacing: .08em; }
-
-/* ---------- 4. pie de cada proyecto ---------- */
+/* ---------- 3. pie de cada proyecto ---------- */
 .pie {
   margin: calc(200 * var(--u)) auto 0;
   padding: 0 calc(80 * var(--u)) calc(40 * var(--u));
@@ -1539,7 +1515,7 @@ figcaption.cedula,
 .pie__ir { display: flex; flex-direction: column; gap: 10px; color: var(--ink); text-decoration: none; }
 .pie__ir--next { align-items: flex-end; text-align: right; }
 .pie__label { font-size: var(--t-etiqueta); text-transform: uppercase; letter-spacing: .3em; color: var(--grey-text); transition: letter-spacing .4s, color .2s; }
-.pie__nombre { font-family: var(--punk); font-size: var(--t-grande); line-height: 1; }
+.pie__nombre { font-family: var(--gopher); font-size: var(--t-grande); line-height: 1; letter-spacing: -0.03em; }
 .pie__ir:hover .pie__label { color: var(--ink); letter-spacing: .4em; }
 .pie__firma {
   display: flex; justify-content: space-between; gap: 24px;
@@ -1553,10 +1529,6 @@ figcaption.cedula,
   .kicker span + span::before { margin-right: .9em; }
   .pie { padding: 0 20px 28px; margin-top: 90px; }
   .pie__nav { padding: 22px 0; }
-  /* en celular la cédula va debajo de la imagen, como en la pared */
-  figcaption.cedula, .cx-calle figcaption.cedula, .cx-proceso figcaption.cedula, .fam__fotos figcaption.cedula {
-    position: static; max-width: none; margin-top: 8px; padding: 0; background: none; box-shadow: none;
-  }
 }
 
 /* en celular el texto se mantiene a 15px para leerse cómodo */
