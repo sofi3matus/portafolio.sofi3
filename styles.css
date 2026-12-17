@@ -1697,3 +1697,25 @@ figure.is-missing::after {
   .back-star { padding: 2px 6px 2px 0; }
   .back-star__label { font-size: 13px; }
 }
+
+/* =========================================================
+   EWU: la grilla de imágenes centrada, con el mismo margen a cada lado
+   (antes iban sueltas con posiciones fijas y la de instagram quedaba pegada a la izquierda)
+   ========================================================= */
+@media (min-width: 641px) {
+  .ewu__grid {
+    display: grid;
+    grid-template-columns: 652fr 848fr;
+    column-gap: calc(70 * var(--u));
+    align-items: start;
+    width: calc(1560 * var(--u));
+    height: auto;
+    margin: calc(70 * var(--u)) auto 0;
+  }
+  .ewu__col { display: flex; flex-direction: column; gap: calc(70 * var(--u)); }
+  .ewu__col--right { padding-top: calc(140 * var(--u)); }   /* la columna derecha baja un poco: se mantiene el ritmo de collage */
+  .ewu__grid figure { position: relative; left: auto; top: auto; width: 100%; margin: 0; }
+}
+@media (max-width: 640px) {
+  .ewu__ig { margin: 0 auto !important; }   /* en celular, centrada */
+}
