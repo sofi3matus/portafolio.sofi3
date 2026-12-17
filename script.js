@@ -484,17 +484,18 @@
     });
   }
 
-  /* ---------- 4g. CONTACTO: se deshace en braille y se rearma como "hola ⭒" ---------- */
-  const contacto = document.querySelector(".topbar__nav .contacto");
-  if (contacto && finePointer) {
-    const A = contacto.textContent, B = "HOLA ⭒";
-    const PUNTOS = "⠁⠂⠄⠈⠐⠠⡀⢀⠃⠘⠆⠰⠉⠒⠤⣀⠿⣿";
-    contacto.style.display = "inline-block"; contacto.style.whiteSpace = "nowrap";
-    contacto.style.minWidth = contacto.getBoundingClientRect().width + "px";   // que el menú no salte
-    let rafC = 0;
+  /* ---------- 4g. MENÚ: la palabra se deshace en braille y se rearma en otra ----------
+     contacto → "hola ⭒"   ·   sobre mí → "yo ⭒" */
+  const PUNTOS = "⠁⠂⠄⠈⠐⠠⡀⢀⠃⠘⠆⠰⠉⠒⠤⣀⠿⣿";
+  const brailleCambia = (el, B) => {
+    if (!el || !finePointer) return;
+    const A = el.textContent;
+    el.style.display = "inline-block"; el.style.whiteSpace = "nowrap";
+    el.style.minWidth = el.getBoundingClientRect().width + "px";   // que el menú no salte
+    let raf = 0;
     const armar = (destino) => {
-      cancelAnimationFrame(rafC);
-      if (reduceMotion) { contacto.textContent = destino; return; }
+      cancelAnimationFrame(raf);
+      if (reduceMotion) { el.textContent = destino; return; }
       const n = Math.max(A.length, destino.length), t0 = performance.now(), DUR = 420;
       const cuando = Array.from({ length: n }, (_, i) => (i / n) * DUR * 0.6 + Math.random() * 90);
       const paso = (now) => {
@@ -504,14 +505,16 @@
           if (t >= cuando[i] + 110) out += destino[i] || "";
           else { out += PUNTOS[(Math.random() * PUNTOS.length) | 0]; listo = false; }
         }
-        contacto.textContent = out;
-        if (!listo) rafC = requestAnimationFrame(paso);
+        el.textContent = out;
+        if (!listo) raf = requestAnimationFrame(paso);
       };
-      rafC = requestAnimationFrame(paso);
+      raf = requestAnimationFrame(paso);
     };
-    contacto.addEventListener("pointerenter", () => armar(B));
-    contacto.addEventListener("pointerleave", () => armar(A));
-  }
+    el.addEventListener("pointerenter", () => armar(B));
+    el.addEventListener("pointerleave", () => armar(A));
+  };
+  brailleCambia(document.querySelector(".topbar__nav .contacto"), "hola ⭒");
+  brailleCambia(document.querySelector('.topbar__nav a[href="sobre-mi.html"]'), "yo ⭒");
 
   /* ---------- 4i. VENTANAS: clic en una imagen = se abre grande en una ventanita ---------- */
   let abiertas = 0;
@@ -611,7 +614,7 @@
   document.querySelectorAll(".sistema__color").forEach((b) => {
     const original = b.innerHTML;
     b.addEventListener("click", () => {
-      navigator.clipboard && navigator.clipboard.writeText(b.dataset.hex);
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.hex).catch(() => {});   // si el navegador no deja copiar, no pasa nada
       b.classList.add("is-copiado");
       b.innerHTML = `<i></i>copiado`;
       setTimeout(() => { b.innerHTML = original; b.classList.remove("is-copiado"); }, 1100);

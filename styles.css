@@ -1615,3 +1615,54 @@ figure.is-missing::after {
 }
 .hero__list a:hover .hero__meta { letter-spacing: .02em; }
 .listen, .insp__titulo { text-transform: lowercase; }
+
+/* =========================================================
+   PORTADA: índice del catálogo, igual que la ficha de cada proyecto
+   (ordenado por año: familiario, ewu, between ends, crisis)
+   ========================================================= */
+.hero__list {
+  width: calc(640 * var(--u));
+  font-size: var(--f-texto);
+  letter-spacing: 0;
+  border-top: 1px solid var(--grey);
+}
+.hero__list li,
+.hero__list li:nth-child(2),
+.hero__list li:nth-child(3),
+.hero__list li:nth-child(4) { padding: calc(16 * var(--u)) 0 calc(14 * var(--u)); }   /* sin escalera */
+.hero__list a {
+  display: grid;
+  grid-template-columns: 5.2em 1fr auto 3.4em;
+  align-items: baseline;
+  gap: 0 1.2em;
+}
+.hero__num, .hero__meta, .hero__anio {
+  font-size: var(--f-texto);
+  color: var(--grey-text);
+  letter-spacing: 0;
+  text-transform: none;
+  transition: color .25s;
+}
+.hero__anio { text-align: right; }
+.hero__name {
+  font-weight: 500;
+  font-size: var(--f-titulo);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.hero__list a:hover { color: var(--ink); }
+.hero__list a:hover .hero__name { transform: translateX(6px); }
+.hero__list a:hover .hero__num,
+.hero__list a:hover .hero__meta,
+.hero__list a:hover .hero__anio { color: var(--ink); letter-spacing: 0; }
+
+.hero__view { left: 62%; }   /* la vista previa al lado de la lista, sin taparla */
+
+@media (max-width: 1024px) and (min-width: 641px) { .hero__list { width: calc(900 * var(--u)); } }
+@media (max-width: 640px) {
+  .hero__list { width: calc(384 * var(--m)); font-size: 14px; }
+  .hero__list a { grid-template-columns: 4.4em 1fr auto; gap: 0 .8em; }
+  .hero__anio { display: none; }
+  .hero__name { font-size: 19px; }
+  .hero__list li, .hero__list li:nth-child(2), .hero__list li:nth-child(3), .hero__list li:nth-child(4) { padding: 16px 0 12px; }
+}
