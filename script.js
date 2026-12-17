@@ -230,27 +230,6 @@
     window.addEventListener("pageshow", () => { btn.classList.remove("is-leaving"); render(grid); });
   });
 
-  /* ---------- 3. FRANJAS ANIMADAS ---------- */
-  document.querySelectorAll(".marquee__track").forEach((track) => {
-    const text = track.dataset.text || "";
-    // dos mitades iguales para que el loop sea continuo
-    const half = Array.from({ length: 10 }, () => `<span>${text}</span>`).join("");
-    track.innerHTML = half + half;
-  });
-  // velocidad constante en px por segundo (como sadti.xyz, ~60 px/s),
-  // así no "acelera" en pantallas anchas ni con textos más largos
-  const MARQUEE_SPEED = 60;
-  const setMarqueeSpeed = () => {
-    document.querySelectorAll(".marquee__track").forEach((track) => {
-      const halfWidth = track.scrollWidth / 2;
-      if (halfWidth > 0) track.style.animationDuration = (halfWidth / MARQUEE_SPEED).toFixed(2) + "s";
-    });
-  };
-  setMarqueeSpeed();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setMarqueeSpeed);
-  let mt;
-  window.addEventListener("resize", () => { clearTimeout(mt); mt = setTimeout(setMarqueeSpeed, 200); });
-
   /* ---------- 4. PLACEHOLDERS ---------- */
   document.querySelectorAll("figure img, figure video").forEach((media) => {
     const fig = media.closest("figure");
