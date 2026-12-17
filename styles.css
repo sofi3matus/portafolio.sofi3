@@ -1745,3 +1745,28 @@ figure.is-missing::after {
   100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .tachas img { animation: none; } }
+
+/* sof.me platinado: la misma textura de la tacha metida dentro de las letras, con un brillo pulido que pasa */
+.logo, .home-link, .signature__logo {
+  color: #8d8d8d;                                   /* por si el navegador no recorta el fondo */
+  background-image:
+    linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .95) 48%, transparent 58%),
+    linear-gradient(180deg, #fbfbfb 0%, #858585 34%, #efefef 50%, #4f4f4f 76%, #b9b9b9 100%),
+    url("img/metal.jpg");
+  background-size: 260% 100%, 100% 100%, cover;
+  background-position: 120% 0, 0 0, center;
+  background-blend-mode: screen, multiply, normal;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 .5px rgba(0, 0, 0, .9)) drop-shadow(.5px 1px .8px rgba(0, 0, 0, .3));
+  animation: pulido 7s ease-in-out infinite;
+}
+.logo:hover, .home-link:hover { color: #8d8d8d; animation-duration: 1.2s; }   /* al pasar el mouse el brillo corre más rápido */
+/* los adornos de la letra salen de la caja: con este aire el metal también los alcanza */
+.home-link, .signature__logo { padding: .18em .12em .28em .3em; margin: -.18em -.12em -.28em -.3em; }
+@keyframes pulido {
+  0%, 60% { background-position: 120% 0, 0 0, center; }
+  100%    { background-position: -20% 0, 0 0, center; }
+}
+@media (prefers-reduced-motion: reduce) { .logo, .home-link, .signature__logo { animation: none; } }
