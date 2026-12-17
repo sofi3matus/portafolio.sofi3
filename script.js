@@ -452,7 +452,28 @@
       ventanaH.classList.add("is-cerrando");
       setTimeout(() => { ventanaH.hidden = true; ventanaH.classList.remove("is-cerrando"); }, 650);
     };
-    if (!vista && vioProyecto) setTimeout(() => { ventanaH.hidden = false; }, 900);
+    // tachas: una fila por todo el borde, como en marroquinería; se clavan una tras otra
+    const clavar = () => {
+      const cont = ventanaH.querySelector(".tachas");
+      if (!cont) return;
+      const v = ventanaH.querySelector(".hablemos__ventana");
+      const W = v.offsetWidth, H = v.offsetHeight, PASO = 22;
+      const pts = [];
+      const lado = (x0, y0, x1, y1) => {
+        const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / PASO));
+        for (let i = 0; i < n; i++) pts.push([x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n]);
+      };
+      lado(0, 0, W, 0); lado(W, 0, W, H); lado(W, H, 0, H); lado(0, H, 0, 0);
+      cont.innerHTML = "";
+      pts.forEach(([x, y], i) => {
+        const img = document.createElement("img");
+        img.src = "img/tacha.jpg"; img.alt = "";
+        img.style.left = x + "px"; img.style.top = y + "px";
+        img.style.animationDelay = (1.45 + i * 0.06) + "s";
+        cont.appendChild(img);
+      });
+    };
+    if (!vista && vioProyecto) setTimeout(() => { ventanaH.hidden = false; clavar(); }, 900);
     ventanaH.querySelector(".hablemos__x").addEventListener("click", cerrar);
     ventanaH.querySelectorAll('a[href^="mailto"]').forEach((a) => a.addEventListener("click", marcar));
     // "sí": primero se rompe el sello de lacre y después se abre el correo
