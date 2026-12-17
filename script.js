@@ -262,7 +262,7 @@
       new Image().src = a.dataset.preview;                      // precarga, así aparece al tiro
       a.addEventListener("pointerenter", () => {
         vImg.src = a.dataset.preview;
-        vCap.textContent = `⭒ ${a.querySelector(".hero__name").textContent} ⭒`;
+        vCap.textContent = `vista previa — ${a.querySelector(".hero__name").textContent}`;
         vista.classList.add("is-on");
       });
       a.addEventListener("pointerleave", () => vista.classList.remove("is-on"));

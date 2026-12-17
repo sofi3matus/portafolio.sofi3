@@ -1656,10 +1656,21 @@ figure.is-missing::after {
 .hero__list a:hover .hero__meta,
 .hero__list a:hover .hero__anio { color: var(--ink); letter-spacing: 0; }
 
-/* la vista previa aparece pegada a la lista, a la derecha, alineada con su borde de arriba */
-.hero__view { left: calc(860 * var(--u)); top: calc(250 * var(--u)); translate: 0 0; transform-origin: left top; }
+/* la vista previa: al lado de la lista, con aire entre medio, centrada a su altura.
+   Todas del mismo tamaño (recortadas), chicas, como la foto de una ficha */
+.hero__view {
+  left: calc(920 * var(--u));
+  top: calc(205 * var(--u));
+  width: max(150px, calc(230 * var(--u)));
+  translate: 0 0;
+  transform: translateY(6px);
+  z-index: 5;
+}
+.hero__view img { height: calc(300 * var(--u)); min-height: 190px; max-height: none; object-fit: cover; box-shadow: 0 1px 0 rgba(0, 0, 0, .06); }
+.hero__view.is-on { transform: none; }
+.hero__cap { font-family: var(--sans); font-size: var(--f-texto); color: var(--grey-text); text-align: left; margin-top: 8px; }
 
-@media (max-width: 1024px) and (min-width: 641px) { .hero__list { width: calc(900 * var(--u)); } .hero__view { left: calc(1110 * var(--u)); } }
+@media (max-width: 1024px) and (min-width: 641px) { .hero__list { width: calc(900 * var(--u)); } .hero__view { left: calc(1170 * var(--u)); z-index: 40; background: var(--bg); padding: 0 0 6px 10px; }   /* en pantallas medianas pasa sobre el braille: con fondo blanco se lee limpia */ }
 @media (max-width: 640px) {
   .hero__list { width: calc(384 * var(--m)); font-size: 14px; }
   .hero__list a { grid-template-columns: 4.4em 1fr auto; gap: 0 .8em; }
