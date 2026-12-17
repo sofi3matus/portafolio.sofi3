@@ -434,20 +434,24 @@
     }));
   }
 
-  /* ---------- 4f. ¿HABLEMOS?: ventanita que aparece una vez por visita en el home ---------- */
-  // No sale al entrar: sale cuando la persona vuelve al inicio después de ver al menos un proyecto.
+  /* ---------- 4f. ¿HABLEMOS?: ventanita en el home ---------- */
+  // No sale al entrar: sale cada vez que la persona vuelve al inicio desde un proyecto.
+  // Deja de salir solo cuando ya apretó "sí" (ya te escribió).
   const KEY_P = "sofme-vio-proyecto";
-  if (/(ewu|between-ends|familiario|crisis)\.html$/.test(location.pathname)) {
+  if (document.querySelector(".pie__nav")) {   // estoy en una página de proyecto
     try { sessionStorage.setItem(KEY_P, "1"); } catch (e) {}
   }
   const ventanaH = document.querySelector(".hablemos");
   if (ventanaH) {
     const KEY_H = "sofme-hablemos";
     let vista = false, vioProyecto = false;
-    try { vista = sessionStorage.getItem(KEY_H) === "1"; vioProyecto = sessionStorage.getItem(KEY_P) === "1"; } catch (e) {}
+    try {
+      vista = sessionStorage.getItem(KEY_H) === "1";
+      vioProyecto = sessionStorage.getItem(KEY_P) === "1";
+      sessionStorage.removeItem(KEY_P);         // se usa una vez: la próxima vuelta desde un proyecto la vuelve a encender
+    } catch (e) {}
     const marcar = () => { try { sessionStorage.setItem(KEY_H, "1"); } catch (e) {} };
     const cerrar = () => {
-      marcar();
       if (reduceMotion) { ventanaH.hidden = true; return; }
       ventanaH.classList.add("is-cerrando");
       setTimeout(() => { ventanaH.hidden = true; ventanaH.classList.remove("is-cerrando"); }, 650);
@@ -474,6 +478,13 @@
       });
     };
     if (!vista && vioProyecto) setTimeout(() => { ventanaH.hidden = false; clavar(); }, 900);
+    // si se vuelve con el gesto de "atrás" del celular, el navegador muestra el inicio guardado: revisar de nuevo
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      let ya = false, vio = false;
+      try { ya = sessionStorage.getItem(KEY_H) === "1"; vio = sessionStorage.getItem(KEY_P) === "1"; sessionStorage.removeItem(KEY_P); } catch (err) {}
+      if (!ya && vio && ventanaH.hidden) setTimeout(() => { ventanaH.hidden = false; clavar(); }, 600);
+    });
     ventanaH.querySelector(".hablemos__x").addEventListener("click", cerrar);
     ventanaH.querySelectorAll('a[href^="mailto"]').forEach((a) => a.addEventListener("click", marcar));
     // "sí": primero se rompe el sello de lacre y después se abre el correo
@@ -663,6 +674,28 @@
     ["jengibre-2", 18, 62, -10, 90], ["sticker-1", 31, 70, 0, 50], ["jengibre-8", 5, 70, 12, 76],
     ["jengibre-4", 88, 32, 6, 78], ["sticker-3", 86, 80, 0, 50], ["jengibre-6", 93, 62, -8, 68],
   ], true);
+
+  // tachas chiquitas en el pie de cada proyecto: remachan las puntas de las líneas y se clavan al llegar ahí
+  document.querySelectorAll(".pie__nav").forEach((nav) => {
+    const capa = document.createElement("span");
+    capa.className = "pie__tachas";
+    capa.setAttribute("aria-hidden", "true");
+    ["0 0", "100% 0", "100% 100%", "0 100%"].forEach((pos, i) => {
+      const t = document.createElement("img");
+      t.src = "img/tacha.png"; t.alt = "";
+      const [x, y] = pos.split(" ");
+      t.style.left = x; t.style.top = y;
+      t.style.animationDelay = i * 0.12 + "s";
+      capa.appendChild(t);
+    });
+    nav.appendChild(capa);
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+        if (en.isIntersecting) { capa.classList.add("is-clavadas"); io.disconnect(); }
+      }), { threshold: 0.6 });
+      io.observe(nav);
+    } else capa.classList.add("is-clavadas");
+  });
 
   // between ends: el sitio en vivo se achica para calzar en su espacio
   const vivo = document.querySelector(".be__vivo");
