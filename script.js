@@ -457,7 +457,7 @@
       const cont = ventanaH.querySelector(".tachas");
       if (!cont) return;
       const v = ventanaH.querySelector(".hablemos__ventana");
-      const W = v.offsetWidth, H = v.offsetHeight, PASO = 22;
+      const W = v.offsetWidth, H = v.offsetHeight, PASO = 46;   // separadas, como remaches (no como bordado de mostacillas)
       const pts = [];
       const lado = (x0, y0, x1, y1) => {
         const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / PASO));
@@ -469,7 +469,7 @@
         const img = document.createElement("img");
         img.src = "img/tacha.jpg"; img.alt = "";
         img.style.left = x + "px"; img.style.top = y + "px";
-        img.style.animationDelay = (1.45 + i * 0.06) + "s";
+        img.style.animationDelay = (1.45 + i * 0.11) + "s";
         cont.appendChild(img);
       });
     };
