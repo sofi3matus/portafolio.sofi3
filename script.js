@@ -534,17 +534,6 @@
     contacto.addEventListener("pointerleave", () => armar(A));
   }
 
-  /* ---------- 4h. ESCUDO: al hacer clic la espada se vuelve a clavar ---------- */
-  const escudo = document.querySelector(".aviso");
-  if (escudo) {
-    escudo.addEventListener("click", () => {
-      escudo.classList.remove("is-choque");
-      void escudo.offsetWidth;             // truco para que la animación parta de nuevo
-      escudo.classList.add("is-choque");
-    });
-    escudo.addEventListener("animationend", () => escudo.classList.remove("is-choque"));
-  }
-
   /* ---------- 4i. VENTANAS: clic en una imagen = se abre grande en una ventanita ---------- */
   let abiertas = 0;
   const abrir = (img) => {

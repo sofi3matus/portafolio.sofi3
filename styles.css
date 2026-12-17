@@ -1135,6 +1135,27 @@ figure.is-missing::after {
 .insp__lista li.is-activo { color: var(--ink); border-bottom-color: var(--sel); }
 
 /* =========================================================
+   SOBRE MÍ — imagencitas entre las palabras; crecen al pasar el mouse
+   ========================================================= */
+.mini {
+  display: inline-block;
+  position: relative;
+  height: 1.05em;
+  overflow: visible;
+  aspect-ratio: 4 / 3;
+  margin: 0 .22em;
+  vertical-align: -0.12em;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), box-shadow .2s;
+  transform-origin: 50% 80%;
+  z-index: 1;
+}
+.mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mini--alto { aspect-ratio: 3 / 4; }
+.mini:hover { transform: scale(4.2); z-index: 5; box-shadow: 1px 1px 0 var(--ink); }
+
+/* =========================================================
    VENTANAS Y OBJETOS FLOTANDO (ewu y familiario)
    ========================================================= */
 /* ventanas sof.me.exe: al hacer clic en una imagen de ewu o familiario se abre grande en una ventanita */
@@ -1184,81 +1205,6 @@ figure.is-missing::after {
 @media (max-width: 1024px) { .ewu .flotan { display: none; } }
 @media (prefers-reduced-motion: reduce) { .flota { animation: none; } }
 
-/* =========================================================
-   ESCUDO — escudo braille con mi espada clavada.
-   Al pasar el mouse se prenden las estrellas; al hacer clic la espada se vuelve a clavar.
-   ========================================================= */
-.aviso {
-  position: absolute;
-  left: calc(990 * var(--u));
-  top: calc(210 * var(--u));
-  z-index: 3;
-  display: block;
-  width: fit-content;
-  padding: 0;
-  color: var(--ink);
-  background: none;
-  border: 0;
-  translate: -50% 0;
-  rotate: -3deg;
-  font-family: "Proggy", monospace;
-  text-align: center;
-  cursor: pointer;
-  transition: opacity .25s, rotate .4s cubic-bezier(.3, 1.8, .5, 1);
-}
-.aviso:hover { rotate: 0deg; }
-/* cuando miras un proyecto en la lista, el escudo se esconde y deja ver la vista previa */
-body:has(.hero__view.is-on) .aviso { opacity: 0; }
-.escudo__cuerpo { position: relative; display: block; width: fit-content; margin: calc(40 * var(--u)) auto 0; }
-.escudo__arte {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: max(9px, calc(17 * var(--u)));
-  line-height: 1.1;
-  letter-spacing: 0;
-  white-space: pre;
-  text-align: left;
-}
-/* estrellas: apagadas; al pasar el mouse se prenden una por una (cada una espera un poco más) */
-.escudo__estrella {
-  position: absolute;
-  left: var(--x); top: var(--y);
-  translate: -50% -50%;
-  font-family: var(--sans);
-  font-size: max(12px, calc(24 * var(--u)));
-  line-height: 1;
-  opacity: .15;
-  scale: .7;
-  transition: opacity .25s, scale .4s cubic-bezier(.3, 1.8, .5, 1);
-}
-.aviso:hover .escudo__estrella,
-.aviso:focus-visible .escudo__estrella {
-  opacity: 1;
-  scale: 1.15;
-  transition-delay: calc(var(--i) * .12s);
-}
-/* mi espada, clavada en el escudo: la punta entra hasta el centro */
-.escudo__espada {
-  position: absolute;
-  left: 46%;
-  bottom: 38%;
-  width: max(70px, calc(110 * var(--u)));
-  height: auto;
-  rotate: 18deg;
-  transform-origin: 50% 100%;
-  filter: contrast(1.15) drop-shadow(4px 8px 6px rgba(0, 0, 0, .3));
-  pointer-events: none;
-}
-/* al hacer clic: la espada sale un poco y se vuelve a clavar */
-.aviso.is-choque .escudo__espada { animation: escudo-clava .5s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes escudo-clava {
-  0%   { translate: 0 0; }
-  35%  { translate: 0 -16px; }
-  60%  { translate: 0 3px; }
-  100% { translate: 0 0; }
-}
-@media (max-width: 900px) { .aviso { display: none; } }
-@media (prefers-reduced-motion: reduce) { .aviso.is-choque .escudo__espada { animation: none; } }
 
 /* =========================================================
    ¿HABLEMOS? — ventanita simple; la espada del cursor cae y se clava en el borde
