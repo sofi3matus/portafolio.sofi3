@@ -830,3 +830,17 @@ const PUNTOS = [[0,0],[50,0],[100,0],[100,50],[100,100],[50,100],[0,100],[0,50]]
 > clairo, fiona apple, bjork, cocteau twins, alex anwandter escucho, pero que sean cool las portadas necesito
 
 * **Aceptado:** la pila 3D de la playlist ahora tiene solo artistas que escucho, con sus portadas más icónicas: Fetch the Bolt Cutters y When the Pawn (Fiona Apple), Homogenic y Vespertine (Björk), Heaven or Las Vegas y Treasure (Cocteau Twins), Charm y Sling (Clairo) y Amiga (Alex Anwandter).
+
+## Consulta IA: crisis existencial, de qué ramo es
+
+**Prompt usado:**
+> lo otro que intervencion publica no fue propio, osea si lo hice yo pero fue del ramo de edicion y diseño textual
+
+* **Aceptado:** en "mi rol" de crisis existencial, "proyecto propio." pasa a "proyecto individual del ramo Edición y Diseño Textual.", porque lo hice sola, pero como trabajo de la u.
+
+## Consulta IA: familiario, mi rol desde el diseño
+
+**Prompt usado:**
+> mi rol: no sé si poner eso de la idea psicológica detrás ya que no suena tan desde el diseño [...] que le di el alma al proyecto en el sentido de cómo lo estabamos haciendo, para quién y así, lo otro no sé si poner eso de estilo memphis pero solo poner referencias de estilos del diseño
+
+* **Aceptado:** "la idea psicológica detrás y las referencias al estilo memphis" pasa a "la conceptualización del proyecto, pensando en para quién lo hacíamos, y las referencias de estilos de diseño como punto de partida." El resto de mi rol queda igual.
