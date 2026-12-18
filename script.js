@@ -772,47 +772,61 @@
     window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(place, 200); });
   }
 
-  /* ---------- 6. TRANSICIÓN BRAILLE ENTRE PÁGINAS ---------- */
-  // Al ir a otra página la pantalla se llena de puntitos braille; al llegar, se deshacen.
-  const DOTS = "⠁⠂⠄⡀⠈⠐⠠⢀⠃⠘⠆⠰⠉⠒⠤⣀⠿⣿";
-  const veil = document.createElement("pre");
-  veil.className = "braille-veil";
+  /* ---------- 6. CARGA ENTRE PÁGINAS: ESTRELLA DE TACHAS ---------- */
+  // Al ir a otra página la pantalla se pone blanca y se clava una estrella de tachitas plateadas
+  // (mi ascii art: cada puntito del braille es una tacha). Si la página nueva se demora, la estrella
+  // se queda brillando mientras carga; cuando ya está lista, se desvanece.
+  const ESTRELLA = "⊹                            ⣴⡀               ࣪   ⠀⠀⠀⠀\n⠀⠀⠀⠀  𖥔⠀⠀  ⠀⢸⣿⣇⠀⠀⊹⠀⠀⠀⠀⠀⠀ ˖\n       ˖⠀⠀⠀⠀  ⠀⢰⣿⣿⣿⣇⠀⠀⠀⠀⠀⠀ ₊⠀⠀⠀\n⠀⠀⠀⠀⠀⠀⠀  ⢀⣿⣿⠁⢿⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀\n⠶⣶⣿⣿⣿⣿⣿⣿⣿⠃ ⠈⣿⣿⣿⣿⣿⣿⣷⣶⡶⠂\n ࣪ ⠈⠻⣿⣷⣆⡀⠀⠀⠀⠀ ⠀⠀⠀⠀⣠⣾⣿⠟⠃⠀⠀\n⠀⠀⠀⠈⠹⣿⣿⡆⠀⠀⠀⠀⠀⢀⣾⣿⡿⠁⠀⠀⠀⠀\n⠀⠀⠀⠀⠀⣸⣿⡇⠀⠀ ⣀⠀   ⠸⣿⣯⠀⠀⠀⠀⠀⠀   ˖\n     ⊹⠀⠀⣿⣿⣁⣴⣾⣿⣷⣦⣄⢻⣿⡆⠀⠀𖥔⠀\n⠀⠀⠀⠀⢸⣿⣿⡿⠟⠋⠀⠉⠻⢿⣿⣿⣧⠀⠀⠀⠀⠀\n⠀⠀⠀⠀⡿⠟⠉⠀⠀⠀    ˖ ⠀⠀⠀⠈⠛⠿⡄⠀⠀⠀⠀\n⠀⠀⠀⠀⠁⠀⠀ 𖥔 ⠀⠀   ⠀⠀₊";
+  const veil = document.createElement("div");
+  veil.className = "carga";
   veil.setAttribute("aria-hidden", "true");
-  document.body.appendChild(veil);
-
-  const runVeil = (mode, dur, done) => {
-    const cols = Math.ceil(innerWidth / 9) + 1, rows = Math.ceil(innerHeight / 15) + 1;
-    const when = Float32Array.from({ length: cols * rows }, () => Math.random());
-    veil.classList.add("is-on");
-    const start = performance.now();
-    const frame = (now) => {
-      const p = Math.min(1, (now - start) / dur);
-      let out = "";
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const k = when[r * cols + c];
-          const shown = mode === "in" ? k < p : k >= p;
-          out += shown ? DOTS[((k * 997 + r + c) | 0) % DOTS.length] : "⠀";
-        }
-        out += "\n";
+  (() => {
+    const NS = "http://www.w3.org/2000/svg", BR = [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[0,3],[1,3]];
+    const P = 3.2, R = P * 0.42, ESP = 0.32;   // paso entre puntos · radio de cada tacha · ancho de un espacio común
+    const tachas = [], brillos = [];
+    ESTRELLA.split("\n").forEach((fila, y) => {
+      let col = 0;
+      for (const ch of fila) {
+        const v = ch.codePointAt(0) - 0x2800;
+        if (ch === " ") { col += ESP; continue; }
+        if (v >= 0 && v < 256) BR.forEach(([dx, dy], i) => { if (v >> i & 1) tachas.push([(col * 2 + dx) * P, (y * 4 + dy) * P]); });
+        else if (ch.trim()) brillos.push([col * 2 * P, (y * 4 + 3) * P, ch]);   // ⊹ 𖥔 ˖ ₊ : destellos alrededor
+        col += 1;
       }
-      veil.textContent = out;
-      if (p < 1) requestAnimationFrame(frame);
-      else { if (mode === "out") veil.classList.remove("is-on"); if (done) done(); }
-    };
-    requestAnimationFrame(frame);
-  };
+    });
+    const xs = tachas.map(p => p[0]).concat(brillos.map(p => p[0])), ys = tachas.map(p => p[1]);
+    const x0 = Math.min(...xs) - 6, y0 = Math.min(...ys) - 10, w = Math.max(...xs) - x0 + 12, h = Math.max(...ys) - y0 + 14;
+    const cx = tachas.reduce((t, p) => t + p[0], 0) / tachas.length, cy = tachas.reduce((t, p) => t + p[1], 0) / tachas.length;
+    let html = `<defs><radialGradient id="carga-plata" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c9cbd0"/><stop offset="1" stop-color="#6d7077"/></radialGradient></defs>`;
+    tachas.forEach(([x, y]) => {
+      const d = Math.hypot(x - cx, y - cy);   // desde el centro hacia las puntas
+      html += `<circle cx="${x + R}" cy="${y + R}" r="${R}" fill="url(#carga-plata)" style="--d:${(d * 0.0045).toFixed(3)}s"/>`;
+    });
+    brillos.forEach(([x, y, ch], i) => { html += `<text x="${x}" y="${y}" style="--d:${(i * 0.37).toFixed(2)}s">${ch}</text>`; });
+    veil.innerHTML = `<svg viewBox="${x0} ${y0} ${w} ${h}" width="${w}" height="${h}">${html}</svg>`;
+  })();
+  document.body.appendChild(veil);
 
   const KEY = "sofme-veil";
   let fromVeil = false;
   try { fromVeil = sessionStorage.getItem(KEY) === "1"; sessionStorage.removeItem(KEY); } catch (e) {}
-  if (fromVeil && !reduceMotion) runVeil("out", 520);
+  if (fromVeil && !reduceMotion) {
+    // llego desde otra página: la estrella ya está clavada; se va cuando la página terminó de cargar
+    veil.classList.add("is-on", "is-clavada");
+    const irse = () => { veil.classList.add("is-saliendo"); setTimeout(() => veil.classList.remove("is-on", "is-clavada", "is-saliendo"), 450); };
+    const t0 = performance.now();
+    const listo = () => setTimeout(irse, Math.max(0, 260 - (performance.now() - t0)));   // que alcance a verse un ratito
+    if (document.readyState === "complete") listo();
+    else { window.addEventListener("load", listo, { once: true }); setTimeout(irse, 4000); }   // por si algo no termina nunca
+  }
 
   const leaveTo = (go) => {
     if (reduceMotion) return go();
     try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
-    runVeil("in", 340, go);
-    setTimeout(() => veil.classList.remove("is-on"), 2500);   // por si la página no cambia
+    veil.classList.remove("is-clavada", "is-saliendo");
+    veil.classList.add("is-on");
+    setTimeout(go, 520);   // lo que demoran en clavarse las tachas
+    setTimeout(() => veil.classList.remove("is-on"), 4000);   // por si la página no cambia
   };
   window.__sofmeLeave = leaveTo;   // lo usa el botón volver
 
@@ -825,7 +839,7 @@
     leaveTo(() => { location.href = href; });
   });
   window.addEventListener("pageshow", (e) => {
-    if (e.persisted) { veil.classList.remove("is-on"); try { sessionStorage.removeItem(KEY); } catch (err) {} }
+    if (e.persisted) { veil.classList.remove("is-on", "is-clavada", "is-saliendo"); try { sessionStorage.removeItem(KEY); } catch (err) {} }
   });
 
   /* ---------- 8. FAMILIARIO: ARMA TU FAMILIA ---------- */

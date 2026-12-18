@@ -660,24 +660,29 @@ figure.is-missing::after {
 /* =========================================================
    DETALLE ASCII: cortina braille al entrar y salir de cada página
    ========================================================= */
-.braille-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 9990;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 13px;
-  line-height: 15px;
-  letter-spacing: 0;
-  white-space: pre;
+/* carga entre páginas: pantalla blanca con la estrella de tachitas (script.js, sección 6) */
+.carga {
+  position: fixed; inset: 0; z-index: 9990;
+  display: none; place-items: center;
+  background: var(--bg);
+  opacity: 0; transition: opacity .22s ease;
   pointer-events: none;
-  display: none;
 }
-.braille-veil.is-on { display: block; }
+.carga.is-on { display: grid; animation: carga-entra .22s ease forwards; }
+.carga.is-clavada { animation: none; opacity: 1; }
+.carga.is-saliendo { opacity: 0; transition-duration: .4s; }
+@keyframes carga-entra { to { opacity: 1; } }
+.carga svg { overflow: visible; filter: drop-shadow(.4px .8px .6px rgba(0, 0, 0, .4)); }
+.carga circle { transform-box: fill-box; transform-origin: center; }
+.carga text { font-family: var(--sans); font-size: 11px; fill: #9a9ca3; }
+/* al salir: las tachas se clavan del centro hacia las puntas */
+.carga.is-on circle { animation: carga-clava .28s cubic-bezier(.5, 0, .7, .4) var(--d) backwards; }
+.carga.is-on text { animation: carga-destello 1.6s ease-in-out var(--d) infinite; }
+/* al llegar (o si la página se demora): ya clavadas, brillan suavecito */
+.carga.is-clavada circle { animation: carga-brilla 1.4s ease-in-out calc(var(--d) * 4) infinite; }
+@keyframes carga-clava { from { opacity: 0; transform: translateY(-5px) scale(2.2); } }
+@keyframes carga-brilla { 50% { opacity: .55; } }
+@keyframes carga-destello { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 
 /* =========================================================
    FAMILIARIO: JUEGO "ARMA TU FAMILIA"
