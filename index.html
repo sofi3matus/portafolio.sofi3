@@ -7,7 +7,72 @@
   <meta name="description" content="sof.me es un concepto visual lleno de procesos, siendo esta una bitácora personal de proyectos de Sofíe Matus.">
   <link rel="preload" href="fonts/BlinkMacSystemFont.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="icon" href="assets/espada-cursor.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=1219f">
+  <link rel="stylesheet" href="styles.css?v=1219k">
+  <!-- inicio tipo índice: fotos en orden {01}–{04}, borrosas hasta que eliges un proyecto -->
+  <style>
+    .ix { font-size: 13px; letter-spacing: -.02em; }
+    .ix .gris { color: var(--grey-text); }
+    .ix-ir { border-bottom: 1px solid currentColor; }
+
+    /* compu: todo en una pantalla */
+    .ix-pagina { position: relative; height: 100vh; min-height: 640px; overflow: hidden; display: grid; grid-template-columns: 1fr 290px; grid-template-rows: auto 1fr auto; padding: 22px 28px; gap: 0 40px; }
+    .ix-cabeza { display: flex; align-items: flex-start; gap: 34px; }
+    .ix-logo { color: #000; filter: url(#cromado); }
+    .ix-quien { display: grid; grid-template-columns: auto auto; gap: 0 18px; padding-top: 4px; }
+    .ix-menu { white-space: nowrap; display: flex; justify-content: flex-end; gap: 20px; padding-top: 4px; }
+    .ix-menu a:hover, .ix-pie a:hover { color: var(--grey-text); }
+
+    /* las fotos sueltas, en orden {01} → {04}: borrosas hasta que eliges un proyecto */
+    .ix-mesa { position: relative; grid-column: 1; grid-row: 2; margin: 20px 0; }
+    .ix-pieza { position: absolute; margin: 0; cursor: inherit; transition: filter .45s ease, opacity .45s ease, translate .45s ease; filter: blur(6px); }
+    .ix-pieza img { display: block; width: 100%; height: auto; }
+    .ix-pieza figcaption { position: absolute; bottom: 100%; left: 0; padding-bottom: 6px; font-size: 12px; white-space: nowrap; }
+    .ix-pieza figcaption .t { margin-left: 8px; opacity: 0; transition: opacity .3s; }
+    .ix-mesa.hay-activo .ix-pieza { filter: blur(8px); opacity: .35; }
+    .ix-mesa .ix-pieza.is-activa { filter: none; opacity: 1; translate: 0 -4px; z-index: 5; }
+    .ix-pieza.is-activa figcaption .t { opacity: 1; }
+    /* el número queda nítido aunque la foto esté borrosa */
+    .ix-pieza { filter: none; }
+    .ix-pieza img { filter: blur(6px); transition: filter .45s ease; }
+    .ix-mesa.hay-activo .ix-pieza img { filter: blur(8px); }
+    .ix-mesa .ix-pieza.is-activa img { filter: none; }
+    .ix-mesa.hay-activo .ix-pieza { filter: none; }
+
+    /* derecha: índice siempre legible + ficha del proyecto elegido */
+    .ix-der { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; justify-content: center; }
+    .ix-indice { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+    .ix-indice li { border-bottom: 1px solid var(--grey); }
+    .ix-indice a { position: relative; display: grid; grid-template-columns: 1fr auto; padding: 11px 0; transition: padding .25s; }
+    .ix-indice .tipo { color: var(--grey-text); }
+    .ix-indice a.is-activo { padding-left: 18px; }
+    .ix-indice a::before { content: ""; position: absolute; left: 0; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: url("img/tacha.png") center / cover; box-shadow: 0 0 0 .5px rgba(0,0,0,.4), .5px 1px 1px rgba(0,0,0,.35); opacity: 0; scale: 1.8; transition: opacity .2s, scale .25s cubic-bezier(.5, 0, .7, .4); }
+    .ix-indice a.is-activo::before { opacity: 1; scale: 1; }
+    .ix-ficha { min-height: 130px; padding-top: 14px; }
+    .ix-ficha p { margin: 0 0 8px; }
+    .ix-ficha .rol { color: var(--grey-text); }
+    .ix-ficha.is-vacia > * { visibility: hidden; }
+
+    .ix-pie { grid-column: 1 / -1; grid-row: 3; display: flex; justify-content: space-between; align-items: flex-end; }
+    .ix-pie a { border-bottom: 1px solid currentColor; }
+
+
+    /* celular: un proyecto debajo del otro, con fotos que se deslizan */
+    .ix-cel { display: none; }
+    @media (max-width: 900px) {
+      .ix-pagina { display: none; }
+      .ix-cel { display: block; padding: 16px 18px 26px; font-size: 13px; }
+      .ix-cel .ix-menu { justify-content: space-between; gap: 8px; font-size: 12px; }
+      .ix-cel__logo { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+      .ix-cel .ix-quien { margin: 22px 0 34px; }
+      .ix-tarjeta { display: block; border-top: 1px solid var(--ink); padding: 10px 0 34px; }
+      .ix-tarjeta__cabeza { display: flex; justify-content: space-between; margin-bottom: 10px; }
+      .ix-tarjeta__fotos { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -18px 10px; padding: 0 18px; scrollbar-width: none; }
+      .ix-tarjeta__fotos img { height: 240px; width: auto; flex: none; scroll-snap-align: start; }
+      .ix-tarjeta p { margin: 0 0 6px; }
+      .ix-cel .ix-pie { padding-top: 12px; border-top: 1px solid var(--grey); }
+    }
+    @media (prefers-reduced-motion: reduce) { .ix-pieza, .ix-pieza img, .ix-indice a, .ix-indice a::before { transition: none; } }
+  </style>
 </head>
 <body>
   <!-- metal fundido para el logo sof.me: relieve + reflejos de cromo + brillo + sombra (lo usa styles.css) -->
@@ -34,49 +99,100 @@
   </svg>
   <div class="sword" aria-hidden="true"><img src="assets/espada.png" alt=""></div>
 
-  <main>
-    <section class="page hero">
-      <header class="topbar">
-        <nav class="topbar__nav" aria-label="Principal">
-          <a href="sobre-mi.html">sobre mí</a>
-          <a class="contacto" href="mailto:sofia.matus1@mail.udp.cl?subject=hola%20%E2%AD%92" aria-label="Contacto: escríbeme un correo">contacto</a>
-        </nav>
-        <a class="logo" href="index.html" aria-label="sof.me, inicio">sof.me</a>
+  <main class="ix">
+    <!-- ===== compu ===== -->
+    <div class="ix-pagina">
+      <header class="ix-cabeza">
+        <a class="logo ix-logo" href="index.html" aria-label="sof.me, inicio">sof.me</a>
+        <div class="ix-quien">
+        <span>sofíe matus</span>
+        <span>estudiante de diseño gráfico.<br>interés por lo hecho a mano.<br><span class="gris">concepción / santiago, chile.</span></span>
+      </div>
       </header>
+      <nav class="ix-menu" aria-label="Principal">
+        <a href="sobre-mi.html">sobre mí</a>
+        <a href="https://open.spotify.com/playlist/3FNJq9FZgzpYKLD7PkDErb?si=8ce7f79ee0884869" target="_blank" rel="noopener">playlist ↗</a>
+        <a href="mailto:sofia.matus1@mail.udp.cl?subject=hola%20%E2%AD%92">contacto</a>
+      </nav>
 
-      <!-- índice de proyectos: como un índice de libro, con puntos que unen el título con lo que es -->
-      <ol class="hero__list">
-        <li><a href="familiario.html" data-preview="img/familiario-panel.jpg"><span class="hero__num">n.º 01</span><span class="hero__name">familiario</span><span class="hero__meta">juego</span><span class="hero__anio">2025</span></a></li>
-        <li><a href="ewu.html" data-preview="img/hover-ewu.jpg"><span class="hero__num">n.º 02</span><span class="hero__name">ewu ginger</span><span class="hero__meta">rebranding</span><span class="hero__anio">2025</span></a></li>
-        <li><a href="between-ends.html" data-preview="img/hover-between-ends.png"><span class="hero__num">n.º 03</span><span class="hero__name">between ends</span><span class="hero__meta">sitio web</span><span class="hero__anio">2026</span></a></li>
-        <li><a href="crisis.html" data-preview="img/crisis/capa-1.jpg"><span class="hero__num">n.º 04</span><span class="hero__name">crisis existencial</span><span class="hero__meta">intervención pública</span><span class="hero__anio">2026</span></a></li>
-      </ol>
+      <div class="ix-mesa" aria-hidden="true">
+      <figure class="ix-pieza" data-p="1" style="left:2%;top:8%;width:14%"><figcaption><span class="n">{01}</span><span class="t">familiario</span></figcaption><img src="img/familiario-panel.jpg" alt=""></figure>
+      <figure class="ix-pieza" data-p="1" style="left:10%;top:56%;width:13%"><figcaption><span class="n">{01}</span><span class="t">familiario</span></figcaption><img src="img/familiario-tablero-foto.jpg" alt=""></figure>
+      <figure class="ix-pieza" data-p="2" style="left:28%;top:4%;width:18%"><figcaption><span class="n">{02}</span><span class="t">ewu ginger</span></figcaption><img src="img/ewu-billboard.jpg" alt=""></figure>
+      <figure class="ix-pieza" data-p="2" style="left:33%;top:46%;width:12%"><figcaption><span class="n">{02}</span><span class="t">ewu ginger</span></figcaption><img src="img/ewu-lata.jpg" alt=""></figure>
+      <figure class="ix-pieza" data-p="3" style="left:54%;top:2%;width:11%"><figcaption><span class="n">{03}</span><span class="t">between ends</span></figcaption><img src="img/hover-between-ends.png" alt=""></figure>
+      <figure class="ix-pieza" data-p="3" style="left:58%;top:50%;width:12%"><figcaption><span class="n">{03}</span><span class="t">between ends</span></figcaption><img src="img/be-lineup.jpg" alt=""></figure>
+      <figure class="ix-pieza" data-p="4" style="left:76%;top:10%;width:13%"><figcaption><span class="n">{04}</span><span class="t">crisis existencial</span></figcaption><img src="img/crisis/puerta.jpg" alt=""></figure>
+      <figure class="ix-pieza" data-p="4" style="left:74%;top:62%;width:20%"><figcaption><span class="n">{04}</span><span class="t">crisis existencial</span></figcaption><img src="img/crisis/detalle.jpg" alt=""></figure>
+      </div>
 
+      <div class="ix-der">
+        <ol class="ix-indice">
+        <li><a href="familiario.html" data-p="1"><span class="nom">familiario</span><span class="num">{01}</span><span class="tipo">juego · 2025</span></a></li>
+        <li><a href="ewu.html" data-p="2"><span class="nom">ewu ginger</span><span class="num">{02}</span><span class="tipo">rebranding · 2025</span></a></li>
+        <li><a href="between-ends.html" data-p="3"><span class="nom">between ends</span><span class="num">{03}</span><span class="tipo">sitio web · 2026</span></a></li>
+        <li><a href="crisis.html" data-p="4"><span class="nom">crisis existencial</span><span class="num">{04}</span><span class="tipo">intervención pública · 2026</span></a></li>
+        </ol>
+        <div class="ix-ficha is-vacia" aria-live="polite">
+          <p class="desc"></p>
+          <p class="rol"></p>
+          <p><a class="ix-ir" href="#">ver proyecto →</a></p>
+        </div>
+      </div>
 
-      <!-- vista previa: queda fija al centro de la pantalla, todas del mismo ancho -->
-      <div class="hero__view" aria-hidden="true"><img src="img/hover-ewu.jpg" alt=""><span class="hero__cap"></span></div>
+      <footer class="ix-pie">
+        <span>⭒ concepto visual: una bitácora personal de proyectos</span>
+        <a href="mailto:sofia.matus1@mail.udp.cl?subject=hola%20%E2%AD%92">¿hablemos? ⭒</a>
+      </footer>
+    </div>
 
-      <!-- Arte braille: al pasar el mouse se transforma en el segundo dibujo -->
-      <pre class="braille braille--left" aria-hidden="true"></pre>
-      <pre class="braille braille--right" aria-hidden="true"></pre>
-
-      <a class="listen" href="https://open.spotify.com/playlist/3FNJq9FZgzpYKLD7PkDErb?si=8ce7f79ee0884869" target="_blank" rel="noopener">ESCUCHA MIENTRAS VES EL PORTAFOLIO &lt;3</a>
-
-      <!-- ===== PROPUESTA PILA 3D (playlist): para quitarla borra este bloque, el de styles.css y la sección 4c de script.js ===== -->
-      <a class="pila" href="https://open.spotify.com/playlist/3FNJq9FZgzpYKLD7PkDErb?si=8ce7f79ee0884869" target="_blank" rel="noopener" aria-label="Playlist: escucha mientras ves el portafolio">
-        <span class="pila__carta" title="Fiona Apple — Fetch the Bolt Cutters"><img src="img/playlist/fiona-fetch.jpg" alt="Fiona Apple — Fetch the Bolt Cutters" loading="lazy"></span>
-        <span class="pila__carta" title="Björk — Homogenic"><img src="img/playlist/bjork-homogenic.jpg" alt="Björk — Homogenic" loading="lazy"></span>
-        <span class="pila__carta" title="Cocteau Twins — Heaven or Las Vegas"><img src="img/playlist/cocteau-heaven.jpg" alt="Cocteau Twins — Heaven or Las Vegas" loading="lazy"></span>
-        <span class="pila__carta" title="Clairo — Charm"><img src="img/playlist/clairo-charm.jpg" alt="Clairo — Charm" loading="lazy"></span>
-        <span class="pila__carta" title="Fiona Apple — When the Pawn..."><img src="img/playlist/fiona-pawn.jpg" alt="Fiona Apple — When the Pawn..." loading="lazy"></span>
-        <span class="pila__carta" title="Björk — Vespertine"><img src="img/playlist/bjork-vespertine.jpg" alt="Björk — Vespertine" loading="lazy"></span>
-        <span class="pila__carta" title="Cocteau Twins — Treasure"><img src="img/playlist/cocteau-treasure.jpg" alt="Cocteau Twins — Treasure" loading="lazy"></span>
-        <span class="pila__carta" title="Alex Anwandter — Amiga"><img src="img/playlist/anwandter-amiga.jpg" alt="Alex Anwandter — Amiga" loading="lazy"></span>
-        <span class="pila__carta" title="Clairo — Sling"><img src="img/playlist/clairo-sling.jpg" alt="Clairo — Sling" loading="lazy"></span>
+    <!-- ===== celular ===== -->
+    <div class="ix-cel">
+      <nav class="ix-menu" aria-label="Principal">
+        <a href="sobre-mi.html">sobre mí</a>
+        <a href="https://open.spotify.com/playlist/3FNJq9FZgzpYKLD7PkDErb?si=8ce7f79ee0884869" target="_blank" rel="noopener">playlist ↗</a>
+        <a href="mailto:sofia.matus1@mail.udp.cl?subject=hola%20%E2%AD%92">contacto</a>
+      </nav>
+      <div class="ix-cel__logo">
+        <a class="logo ix-logo" href="index.html" aria-label="sof.me, inicio">sof.me</a>
+      </div>
+      <div class="ix-quien">
+        <span>sofíe matus</span>
+        <span>estudiante de diseño gráfico.<br>interés por lo hecho a mano.<br><span class="gris">concepción / santiago, chile.</span></span>
+      </div>
+      <a class="ix-tarjeta" href="familiario.html">
+        <div class="ix-tarjeta__cabeza"><span>{01} familiario</span><span class="gris">juego · 2025</span></div>
+        <div class="ix-tarjeta__fotos"><img src="img/familiario-panel.jpg" alt="" loading="lazy"><img src="img/familiario-tablero-foto.jpg" alt="" loading="lazy"></div>
+        <p>Juego interactivo diseñado para niñeces y adolescencias, en el marco del año temático en el museo de los DDHH.</p>
+        <p class="gris">mi rol: la conceptualización del proyecto, pensando en para quién y cómo lo hacíamos.</p>
+        <p><span class="ix-ir">ver proyecto →</span></p>
       </a>
-      <!-- ===== fin PILA 3D ===== -->
-
-      <p class="signature"><span class="signature__logo">sof.me</span><span class="star">⭒</span><span>concepto visual</span></p>
+      <a class="ix-tarjeta" href="ewu.html">
+        <div class="ix-tarjeta__cabeza"><span>{02} ewu ginger</span><span class="gris">rebranding · 2025</span></div>
+        <div class="ix-tarjeta__fotos"><img src="img/ewu-billboard.jpg" alt="" loading="lazy"><img src="img/ewu-lata.jpg" alt="" loading="lazy"></div>
+        <p>Diseño de marca haciendo un nuevo branding con paletas de colores, logo y concepto.</p>
+        <p class="gris">mi rol: creación de los elementos gráficos, parte del logotipo y también de mockups.</p>
+        <p><span class="ix-ir">ver proyecto →</span></p>
+      </a>
+      <a class="ix-tarjeta" href="between-ends.html">
+        <div class="ix-tarjeta__cabeza"><span>{03} between ends</span><span class="gris">sitio web · 2026</span></div>
+        <div class="ix-tarjeta__fotos"><img src="img/hover-between-ends.png" alt="" loading="lazy"><img src="img/be-lineup.jpg" alt="" loading="lazy"></div>
+        <p>Página para un festival ficticio llamado Between Ends. Hecha con Claude y prototipado en figma.</p>
+        <p class="gris">mi rol: las decisiones estéticas como punto de partida: tipografías, diagramación y que fuera un festival.</p>
+        <p><span class="ix-ir">ver proyecto →</span></p>
+      </a>
+      <a class="ix-tarjeta" href="crisis.html">
+        <div class="ix-tarjeta__cabeza"><span>{04} crisis existencial</span><span class="gris">intervención pública · 2026</span></div>
+        <div class="ix-tarjeta__fotos"><img src="img/crisis/puerta.jpg" alt="" loading="lazy"><img src="img/crisis/detalle.jpg" alt="" loading="lazy"></div>
+        <p>Una crisis existencial que viene desde qué somos, el cuestionamiento de la vida y la incertidumbre que existe detrás.</p>
+        <p class="gris">proyecto individual del ramo Edición y Diseño Textual.</p>
+        <p><span class="ix-ir">ver proyecto →</span></p>
+      </a>
+      <footer class="ix-pie">
+        <span>⭒ concepto visual</span>
+        <a href="mailto:sofia.matus1@mail.udp.cl?subject=hola%20%E2%AD%92">¿hablemos? ⭒</a>
+      </footer>
+    </div>
 
       <!-- ¿hablemos?: ventanita con la espada clavada; sale una vez por visita, cuando vuelves al inicio después de ver un proyecto -->
       <div class="hablemos" role="dialog" aria-modal="false" aria-labelledby="hablemos-t" hidden>
@@ -107,10 +223,36 @@
         </div>
       </div>
 
-      <!-- franja con el nombre, igual que en cada proyecto -->
-    </section>
   </main>
 
-  <script src="script.js?v=1219f"></script>
+  <script>
+    // textos tal cual de cada proyecto
+    const P = {
+      1: { url: "familiario.html", desc: "Juego interactivo diseñado para niñeces y adolescencias, en el marco del año temático en el museo de los DDHH.", rol: "mi rol: la conceptualización del proyecto, pensando en para quién y cómo lo hacíamos." },
+      2: { url: "ewu.html", desc: "Diseño de marca haciendo un nuevo branding con paletas de colores, logo y concepto.", rol: "mi rol: creación de los elementos gráficos, parte del logotipo y también de mockups." },
+      3: { url: "between-ends.html", desc: "Página para un festival ficticio llamado Between Ends. Hecha con Claude y prototipado en figma.", rol: "mi rol: las decisiones estéticas como punto de partida: tipografías, diagramación y que fuera un festival." },
+      4: { url: "crisis.html", desc: "Una crisis existencial que viene desde qué somos, el cuestionamiento de la vida y la incertidumbre que existe detrás.", rol: "proyecto individual del ramo Edición y Diseño Textual." }
+    };
+
+    // al pasar por el índice (o por una foto) se enfoca ese proyecto
+    const mesa = document.querySelector(".ix-mesa"), ficha = document.querySelector(".ix-ficha");
+    const links = [...document.querySelectorAll(".ix-indice a")], piezas = [...document.querySelectorAll(".ix-pieza")];
+    function activar(p) {
+      mesa.classList.toggle("hay-activo", !!p);
+      piezas.forEach(el => el.classList.toggle("is-activa", el.dataset.p === p));
+      links.forEach(el => el.classList.toggle("is-activo", el.dataset.p === p));
+      ficha.classList.toggle("is-vacia", !p);
+      if (!p) return;
+      ficha.querySelector(".desc").textContent = P[p].desc;
+      ficha.querySelector(".rol").textContent = P[p].rol;
+      ficha.querySelector(".ix-ir").href = P[p].url;
+    }
+    links.forEach(a => { a.addEventListener("mouseenter", () => activar(a.dataset.p)); a.addEventListener("focus", () => activar(a.dataset.p)); });
+    piezas.forEach(f => {
+      f.addEventListener("mouseenter", () => activar(f.dataset.p));
+      f.addEventListener("click", () => location.href = P[f.dataset.p].url);
+    });
+  </script>
+  <script src="script.js?v=1219k"></script>
 </body>
 </html>

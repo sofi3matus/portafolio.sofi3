@@ -658,6 +658,8 @@
     ubicar();
     window.addEventListener("load", ubicar);
     window.addEventListener("resize", ubicar);
+    if ("ResizeObserver" in window) new ResizeObserver(ubicar).observe(ancla);   // fotos que cargan tarde (lazy) cambian el alto
+    return capa;
   };
 
   // familiario: figuras del juego a los lados del tablero
@@ -666,6 +668,13 @@
     ["mama-3", 9, 8, -8], ["papa-11", 20, 30, 6], ["mascota-5", 8, 55, -4], ["abuela-14", 18, 78, 9],
     ["hijo-7", 80, 12, 7], ["persona-9", 88, 40, -10], ["abuelo-2", 78, 68, 4],
   ]);
+
+  // familiario: la foto del tablero queda sola al medio; unas figuras sueltas a los lados equilibran el espacio
+  const fotoFam = document.querySelector(".fam__fotos");
+  if (fotoFam) flotar(fotoFam, "img/figuras", [
+    ["abuelo-6", 16, 14, 7], ["hijo-12", 26, 58, -6], ["mascota-12", 13, 80, 10],
+    ["mama-15", 76, 22, -8], ["persona-4", 85, 64, 5],
+  ]).classList.add("flotan--foto");
 
   // ewu: jengibres y stickers a los lados del texto de arriba
   const cabeza = document.querySelector(".ewu .project__head");
