@@ -61,9 +61,14 @@
     @media (max-width: 900px) {
       .ix-pagina { display: none; }
       .ix-cel { display: block; padding: 16px 18px 26px; font-size: 13px; }
-      .ix-cel .ix-menu { justify-content: space-between; gap: 8px; font-size: 12px; }
-      .ix-cel__logo { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 26px; }
-      .ix-cel .ix-quien { margin: 22px 0 34px; }
+      .ix-cel__barra { display: flex; justify-content: space-between; align-items: center; }
+      .ix-cel__barra .ix-logo { font-size: 34px; }
+      .ix-cel .ix-menu { gap: 14px; font-size: 12px; padding-top: 0; }
+      /* familiario: en vez de dos fotos parecidas, los monitos del juego */
+      .ix-monitos { flex: none; scroll-snap-align: start; width: 240px; height: 240px; background: #f4f4f2; display: grid; grid-template-columns: repeat(3, 1fr); place-items: center; padding: 18px 12px; }
+      .ix-tarjeta__fotos .ix-monitos img { width: 58px; height: auto; rotate: var(--g); animation: ix-flota 3.6s ease-in-out var(--d) infinite; }
+      @keyframes ix-flota { 50% { translate: 0 -5px; } }
+      .ix-cel .ix-quien { margin: 30px 0 34px; }
       .ix-tarjeta { display: block; border-top: 1px solid var(--ink); padding: 10px 0 34px; }
       .ix-tarjeta__cabeza { display: flex; justify-content: space-between; margin-bottom: 10px; }
       .ix-tarjeta__fotos { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -18px 10px; padding: 0 18px; scrollbar-width: none; }
@@ -71,7 +76,7 @@
       .ix-tarjeta p { margin: 0 0 6px; }
       .ix-cel .ix-pie { padding-top: 12px; border-top: 1px solid var(--grey); }
     }
-    @media (prefers-reduced-motion: reduce) { .ix-pieza, .ix-pieza img, .ix-indice a, .ix-indice a::before { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .ix-monitos img { animation: none; } .ix-pieza, .ix-pieza img, .ix-indice a, .ix-indice a::before { transition: none; } }
   </style>
 </head>
 <body>
@@ -148,21 +153,22 @@
 
     <!-- ===== celular ===== -->
     <div class="ix-cel">
-      <nav class="ix-menu" aria-label="Principal">
-        <a href="sobre-mi.html">sobre mí</a>
-        <a href="https://open.spotify.com/playlist/3FNJq9FZgzpYKLD7PkDErb?si=8ce7f79ee0884869" target="_blank" rel="noopener">playlist ↗</a>
-        <a href="mailto:sofia.matus1@mail.udp.cl?subject=hola%20%E2%AD%92">contacto</a>
-      </nav>
-      <div class="ix-cel__logo">
+      <!-- barra de arriba: logo a la izquierda, menú a la derecha -->
+      <header class="ix-cel__barra">
         <a class="logo ix-logo" href="index.html" aria-label="sof.me, inicio">sof.me</a>
-      </div>
+        <nav class="ix-menu" aria-label="Principal">
+          <a href="sobre-mi.html">sobre mí</a>
+          <a href="https://open.spotify.com/playlist/3FNJq9FZgzpYKLD7PkDErb?si=8ce7f79ee0884869" target="_blank" rel="noopener">playlist ↗</a>
+          <a href="mailto:sofia.matus1@mail.udp.cl?subject=hola%20%E2%AD%92">contacto</a>
+        </nav>
+      </header>
       <div class="ix-quien">
         <span>sofíe matus</span>
         <span>estudiante de diseño gráfico.<br>interés por lo hecho a mano.<br><span class="gris">concepción / santiago, chile.</span></span>
       </div>
       <a class="ix-tarjeta" href="familiario.html">
         <div class="ix-tarjeta__cabeza"><span>{01} familiario</span><span class="gris">juego · 2025</span></div>
-        <div class="ix-tarjeta__fotos"><img src="img/familiario-panel.jpg" alt="" loading="lazy"><img src="img/familiario-tablero-foto.jpg" alt="" loading="lazy"></div>
+        <div class="ix-tarjeta__fotos"><span class="ix-monitos" aria-hidden="true"><img src="img/figuras/mama-3.png" alt="" style="--g:-8deg;--d:0.0s"><img src="img/figuras/papa-11.png" alt="" style="--g:6deg;--d:-0.6s"><img src="img/figuras/hijo-7.png" alt="" style="--g:-4deg;--d:-1.2s"><img src="img/figuras/abuela-14.png" alt="" style="--g:7deg;--d:-1.7999999999999998s"><img src="img/figuras/mascota-5.png" alt="" style="--g:-6deg;--d:-2.4s"><img src="img/figuras/persona-9.png" alt="" style="--g:5deg;--d:-3.0s"></span><img src="img/familiario-tablero-foto.jpg" alt="" loading="lazy"></div>
         <p>Juego interactivo diseñado para niñeces y adolescencias, en el marco del año temático en el museo de los DDHH.</p>
         <p class="gris">mi rol: la conceptualización del proyecto, pensando en para quién y cómo lo hacíamos.</p>
         <p><span class="ix-ir">ver proyecto →</span></p>
