@@ -1835,3 +1835,25 @@ figure.is-missing::after {
 }
 .pie__tachas.is-clavadas img { opacity: 1; animation: tacha-clava .26s cubic-bezier(.5, 0, .7, .4) backwards; }
 @media (prefers-reduced-motion: reduce) { .pie__tachas.is-clavadas img { animation: none; } }
+
+/* =========================================================
+   VERSALITAS (reemplaza la regla de "todo en minúscula")
+   - todo está escrito con mayúscula donde corresponde
+   - menú, etiquetas, datos y leyendas se ven en versalitas:
+     la mayúscula queda alta y el resto en mayúscula chica
+   - el logo sof.me y los códigos de color siguen en minúscula
+   ========================================================= */
+.topbar__nav, .contacto, .hero__meta, .be__btn,
+.project__ficha, .project__rol-label,
+.fam-juego__kicker, .fam-juego__paso, .fam-juego__figuras button, .fam-juego__acciones button,
+.cx-pista, .cx-pista__txt, .cx-loves__cuenta, .cx-proceso__notas .project__tipo,
+.cx-calle figcaption, .cx-proceso figcaption, .fam__fotos figcaption,
+.insp__hint, .back-star__label,
+.project__head .kicker, .project__head .cx-conceptos__label, .sistema dt,
+.pie__label, .pie__firma,
+.ix-menu, .ix-indice .tipo, .ix-tarjeta__cabeza .gris, .ix-ir, .ix-pie, .ix-pieza figcaption .t {
+  text-transform: none;
+  font-variant-caps: small-caps;
+  letter-spacing: .03em;
+}
+.project__head .project__title, .fam-juego__titulo { text-transform: none; }
