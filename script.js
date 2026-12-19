@@ -1070,3 +1070,24 @@
     window.addEventListener("resize", () => { clearTimeout(rt2); rt2 = setTimeout(dibujarHuecos, 200); });
   }
 })();
+
+/* =========================================================
+   PESTAÑA DEL NAVEGADOR: destellos que titilan alrededor del título
+   y, si te vas a otra pestaña, aparece "¿vuelves? ⭒"
+   ========================================================= */
+(() => {
+  const base = document.title;
+  const destellos = [["⊹", "⊹"], ["˖", "˖"], ["₊", "✧"], ["✧", "₊"]];
+  let i = 0, fuera = false;
+  const pintar = () => {
+    if (fuera) return;
+    const [a, b] = destellos[i++ % destellos.length];
+    document.title = `${a} ${base} ${b}`;
+  };
+  pintar();
+  setInterval(pintar, 900);
+  document.addEventListener("visibilitychange", () => {
+    fuera = document.hidden;
+    document.title = fuera ? "⊹ ¿vuelves? ⭒" : `⊹ ${base} ⊹`;
+  });
+})();
