@@ -1072,22 +1072,31 @@
 })();
 
 /* =========================================================
-   PESTAÑA DEL NAVEGADOR: destellos que titilan alrededor del título
-   y, si te vas a otra pestaña, aparece "¿vuelves? ⭒"
+   PESTAÑA DEL NAVEGADOR: el título se vuelve ascii art solo
+   una ola de símbolos (@ # H = :) recorre las letras y el
+   título vuelve a leerse; si te vas a otra pestaña: "¿vuelves? ⭒"
    ========================================================= */
 (() => {
   const base = document.title;
-  const destellos = [["⊹", "⊹"], ["˖", "˖"], ["₊", "✧"], ["✧", "₊"]];
-  let i = 0, fuera = false;
+  const letras = [...base];
+  const rampa = ["@", "#", "H", "=", ":"];      // de más denso a más suave
+  const ANCHO = rampa.length;
+  let p = -ANCHO, pausa = 0, fuera = false;
+
   const pintar = () => {
     if (fuera) return;
-    const [a, b] = destellos[i++ % destellos.length];
-    document.title = `${a} ${base} ${b}`;
+    if (pausa > 0) { pausa--; return; }
+    document.title = letras.map((c, k) => {
+      if (c === " ") return " ";
+      const d = Math.abs(k - p);
+      return d < ANCHO ? rampa[d] : c;
+    }).join("");
+    p++;
+    if (p > letras.length + ANCHO) { p = -ANCHO; pausa = 20; document.title = base; }   // ~2,4 s legible
   };
-  pintar();
-  setInterval(pintar, 900);
+  setInterval(pintar, 120);
   document.addEventListener("visibilitychange", () => {
     fuera = document.hidden;
-    document.title = fuera ? "⊹ ¿vuelves? ⭒" : `⊹ ${base} ⊹`;
+    document.title = fuera ? "¿vuelves? ⭒" : base;
   });
 })();
