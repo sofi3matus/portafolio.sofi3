@@ -1072,9 +1072,8 @@
 })();
 
 /* =========================================================
-   PESTAÑA DEL NAVEGADOR: el título se vuelve ascii art solo
-   una ola de símbolos (@ # H = :) recorre las letras y el
-   título vuelve a leerse; si te vas a otra pestaña: "¿vuelves? ⭒"
+   PESTAÑA DEL NAVEGADOR: al entrar, una ola de símbolos
+   (@ # H = :) recorre el título UNA vez y queda quieto; si te vas a otra pestaña: "¿vuelves? ⭒"
    ========================================================= */
 (() => {
   const base = document.title;
@@ -1092,9 +1091,9 @@
       return d < ANCHO ? rampa[d] : c;
     }).join("");
     p++;
-    if (p > letras.length + ANCHO) { p = -ANCHO; pausa = 20; document.title = base; }   // ~2,4 s legible
+    if (p > letras.length + ANCHO) { clearInterval(ola); document.title = base; }   // pasa una sola vez y queda quieto
   };
-  setInterval(pintar, 120);
+  const ola = setInterval(pintar, 120);
   document.addEventListener("visibilitychange", () => {
     fuera = document.hidden;
     document.title = fuera ? "¿vuelves? ⭒" : base;
