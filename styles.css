@@ -1837,10 +1837,9 @@ figure.is-missing::after {
 @media (prefers-reduced-motion: reduce) { .pie__tachas.is-clavadas img { animation: none; } }
 
 /* =========================================================
-   VERSALITAS (reemplaza la regla de "todo en minúscula")
-   - todo está escrito con mayúscula donde corresponde
-   - menú, etiquetas, datos y leyendas se ven en versalitas:
-     la mayúscula queda alta y el resto en mayúscula chica
+   MAYÚSCULAS: todo se ve tal como está escrito
+   - nombres propios y oraciones con mayúscula
+   - el tipo de proyecto (juego, rebranding…) en minúscula
    - el logo sof.me y los códigos de color siguen en minúscula
    ========================================================= */
 .topbar__nav, .contacto, .hero__meta, .be__btn,
@@ -1853,7 +1852,6 @@ figure.is-missing::after {
 .pie__label, .pie__firma,
 .ix-menu, .ix-indice .tipo, .ix-tarjeta__cabeza .gris, .ix-ir, .ix-pie, .ix-pieza figcaption .t {
   text-transform: none;
-  font-variant-caps: small-caps;
-  letter-spacing: .03em;
+  letter-spacing: .02em;
 }
 .project__head .project__title, .fam-juego__titulo { text-transform: none; }
